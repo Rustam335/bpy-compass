@@ -107,7 +107,7 @@ Looked for and not found: paths that do not exist (0 of 79 reads), reading too m
 |---|---|---|---|---|
 | **Pass** | 29/36 | 27/36 | 34/36 | **34/36** |
 | Input tokens / answer | 11,878 | 5,693 | 6,649 | 6,741 |
-| Latency / answer | 13.6 s | 11.1 s | 9.95 s | 9.95 s |
+| Latency / answer | 13.6 s | 11.1 s | 10.0 s | 10.0 s |
 | Cost / answer | $0.00198 | $0.00105 | $0.00119 | $0.00120 |
 | Answers citing a path never read | 4 | 3 | 0 | 0 |
 | Plain LLM pass, same runs | 25/36 | 22/36 | 26/36 | 24/36 |

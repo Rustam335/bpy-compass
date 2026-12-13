@@ -2,7 +2,7 @@
  * Postgres access for the Knowledge Base (Neon, pooled connection string).
  *
  * Two drivers, one `query` surface:
- *  - default: plain `pg` over TCP 5432. Used on Vercel; Sentry auto-instruments it.
+ *  - default: plain `pg` over TCP 5432. Used on Vercel.
  *  - NEON_WEBSOCKET=1: `@neondatabase/serverless` over WebSocket on 443, for machines whose
  *    network resets port 5432 (the dev laptop). Same Neon database, same SQL.
  * Server-only. SQL for the KB lives in lib/kb.ts and scripts/ only.

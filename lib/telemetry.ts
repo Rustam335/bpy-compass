@@ -16,8 +16,14 @@ export function sentryOptions(): Parameters<typeof Sentry.init>[0] {
     dsn: process.env.SENTRY_DSN ?? process.env.NEXT_PUBLIC_SENTRY_DSN,
     // Every request during the challenge window; eval volume is bounded by the harness.
     tracesSampleRate: 1,
-    // Prompts and outputs are public Blender docs and bpy scripts: record them.
-    integrations: [Sentry.vercelAIIntegration({ recordInputs: true, recordOutputs: true })],
+    // Database spans are written by withDbSpan below, so the automatic Postgres integration is
+    // dropped: it never fires in the bundled server on Vercel, and where it does fire (local
+    // `next start`) every query would show up twice.
+    integrations: (defaults) => [
+      ...defaults.filter((integration) => integration.name !== "Postgres" && integration.name !== "VercelAI"),
+      // Prompts and outputs are public Blender docs and bpy scripts: record them.
+      Sentry.vercelAIIntegration({ recordInputs: true, recordOutputs: true }),
+    ],
     initialScope: { tags: { router: ROUTER, "db.driver": DB_DRIVER } },
   };
 }
@@ -49,11 +55,10 @@ export function activeTraceId(): string | null {
 }
 
 /**
- * `db` span around one query. Only needed for the WebSocket driver: plain `pg` is
- * auto-instrumented by Sentry, and wrapping it too would show every query twice.
+ * `db` span around one query, for both drivers. Written by hand so the web app, the eval
+ * and Vercel all send the same span shape (see the note on `integrations` above).
  */
 export async function withDbSpan<T>(statement: string, run: () => Promise<T>): Promise<T> {
-  if (DB_DRIVER === "pg") return run();
   const sql = statement.replace(/\s+/g, " ").trim();
   return Sentry.startSpan(
     { name: sql, op: "db", attributes: { "db.system": "postgresql", "db.statement": sql, "db.driver": DB_DRIVER } },

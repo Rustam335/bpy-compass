@@ -1,14 +1,15 @@
-import Image from "next/image";
 import Link from "next/link";
 import { NOT_IN_KB_MARKER } from "@/lib/prompt";
 
-const SANITY_PROJECT_ID = "uuc8lnyk";
-const DATASET = "production";
-const KB_ID = "kbMlSqMSn4Q9";
-const DATASET_QUERY_URL = `https://${SANITY_PROJECT_ID}.api.sanity.io/v2025-01-01/data/query/${DATASET}?query=*%5B_type%3D%3D%22apiChange%22%5D%7Bsymbol%2Ckind%2Creplacement%2C%22version%22%3AchangedIn-%3Eversion%7D`;
+const REPO_URL = "https://github.com/Rustam335/bpy-compass";
+const SANITY_POST_URL = "https://dev.to/rustam335/bpy-compass-blender-python-answers-that-run-on-the-version-you-actually-have-5gdi";
 
 function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="mt-10 mb-3 text-xl font-semibold tracking-tight">{children}</h2>;
+}
+
+function Code({ children }: { children: React.ReactNode }) {
+  return <code className="rounded-sm border border-line bg-panel px-1">{children}</code>;
 }
 
 export default function AboutPage() {
@@ -18,24 +19,22 @@ export default function AboutPage() {
       <p className="mt-3 text-ink-dim">
         The Blender Python API changes in every major release, and the internet is full of tutorials
         that no longer run. A plain LLM answers from a memory that blends every version together.
-        bpy-compass answers from a Knowledge Base whose conflicts a human has already resolved.
+        bpy-compass answers for one version, from release notes it has to open first, and every run
+        leaves a trace that shows what it opened.
       </p>
 
       <dl className="mt-6 grid gap-x-6 gap-y-2 rounded-md border border-line bg-panel p-4 font-mono text-xs sm:grid-cols-[auto_1fr]">
-        <dt className="text-ink-faint">Sanity project</dt>
-        <dd>
-          {SANITY_PROJECT_ID} · dataset {DATASET} ·{" "}
-          <a href={DATASET_QUERY_URL} className="underline hover:text-accent">
-            query it without a token
-          </a>
-        </dd>
         <dt className="text-ink-faint">Knowledge Base</dt>
-        <dd>bpy-compass ({KB_ID}), served by Context MCP endpoint bpy-compass</dd>
+        <dd>29 markdown files in kb/, 118 sections in Postgres with pgvector (Neon)</dd>
+        <dt className="text-ink-faint">Embeddings</dt>
+        <dd>baai/bge-m3, 1024 dimensions</dd>
         <dt className="text-ink-faint">Model</dt>
-        <dd>z-ai/glm-5.3-flash via OpenRouter, provider novita, temperature 0</dd>
+        <dd>z-ai/glm-5.3-flash via OpenRouter, provider z-ai (pinned), temperature 0</dd>
+        <dt className="text-ink-faint">Tracing</dt>
+        <dd>Sentry Agent Tracing: model calls, tool calls, embeddings, database queries</dd>
         <dt className="text-ink-faint">Code</dt>
         <dd>
-          <a href="https://github.com/Rustam335/bpy-compass" className="underline hover:text-accent">
+          <a href={REPO_URL} className="underline hover:text-accent">
             github.com/Rustam335/bpy-compass
           </a>
         </dd>
@@ -44,84 +43,81 @@ export default function AboutPage() {
       <H2>Pipeline</H2>
       <pre className="overflow-x-auto rounded-md border border-line bg-panel p-4 text-xs leading-relaxed">
 {`Browser ── Next.js (App Router, Vercel)
-              │  /api/chat  (server-only)
+              │  POST /api/chat  { messages, version }   header: x-conversation-id
+              ├── system prompt = rules + outline of the documents that apply to that version
               ├── Vercel AI SDK ── OpenRouter ── pinned model + provider
-              └── MCP client ──► Sanity Context MCP (mode: knowledge_base)
-                                     └── Knowledge Base "bpy-compass"
-                                           ├── dataset source : *[_type=="apiChange"]  (27 curated changes)
-                                           ├── website source : release notes 2.80 · 3.6 · 4.0 · 4.1 · 4.2 · 4.4 · 4.5 · 5.0
-                                           └── file source    : 4 deliberately stale tutorials
+              │     ├── search_docs(query) ── embed ──► nearest sections, target version and older
+              │     └── read_docs(paths)   ──────────► section text; an old tutorial comes back
+              │                                         flagged, with the release notes to read first
+              └── Sentry: one trace per answer
+                    invoke_agent ─ generate_content ─ execute_tool ─ embeddings ─ db
+
+kb/**/*.md ── yarn kb:ingest ──► Postgres + pgvector ── yarn kb:outline ──► kb/outline.json
 
 Local only:
-scripts/eval.ts ─► agent + baseline ─► blender -b --python ─► evalRun documents in Sanity ─► /eval`}
+scripts/eval.ts ─► agent + plain model ─► blender -b --python ─► eval/results/*.json ─► /eval`}
       </pre>
       <p className="mt-3 text-sm text-ink-dim">
-        The agent gets two tools from the endpoint: the Knowledge Base outline and{" "}
-        <code className="rounded-sm border border-line bg-panel px-1">knowledge_base_read</code>. The
-        outline is inlined into the system prompt, so a typical answer costs one read call.
+        The agent has two tools, <Code>search_docs</Code> and <Code>read_docs</Code>. The outline in
+        its prompt lists the document paths, so a typical answer is one read call; search is the
+        fallback when the outline does not name the right section. The panel under each answer
+        shows the calls it made.
       </p>
 
-      <H2>Why structured content matters</H2>
-      <p className="text-sm leading-relaxed">
-        Every <code className="rounded-sm border border-line bg-panel px-1">apiChange</code> document
-        records a symbol, the version it changed in, the kind of change and its replacement. That
-        structure is what lets the agent say &ldquo;removed in 4.0, use{" "}
-        <code className="rounded-sm border border-line bg-panel px-1">context.temp_override()</code>&rdquo;
-        instead of guessing, and it is why the same question gets a different script on 4.2 and 5.0.
-      </p>
+      <H2>What is in the Knowledge Base</H2>
+      <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+        <li>
+          The Python API release notes for 2.80, 3.6, 4.0, 4.1, 4.2, 4.4, 4.5 and 5.0, copied
+          verbatim from the Blender developer documentation (CC BY-SA 4.0).
+        </li>
+        <li>
+          One <Code>api-changes.md</Code> per release: 27 curated changes, each with the symbol, the
+          kind of change, the replacement and before/after code. That structure is what lets the
+          agent say &ldquo;removed in 4.0, use <Code>context.temp_override()</Code>&rdquo; instead
+          of guessing.
+        </li>
+        <li>
+          Four tutorials written in the old style on purpose. Real stale tutorials carry no warning
+          banner, so neither do these; they are the trap the agent has to get past.
+        </li>
+      </ul>
 
-      <H2>What the Knowledge Base build found</H2>
+      <H2>What the traces changed</H2>
       <p className="text-sm leading-relaxed">
-        Old-style tutorials were uploaded next to the official release notes on purpose. The build
-        raised six critical conflicts. Four of them were facts that are true for different versions
-        (the EEVEE identifier, the boolean solver names), so picking one side would have made the
-        Knowledge Base wrong for the other version. They were resolved with version-scoped picks and
-        four standing Instructions (two from the build, two from failures the eval and a manual test
-        surfaced later).
+        The eval ran three times under tracing before anything was tuned. Reading the spans of those
+        36 answers turned up three things the pass rate alone did not show:
       </p>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <figure>
-          <Image
-            src="/screenshots/issues-before-list-build3.jpg"
-            alt="Sanity Context Issues tab listing six pending conflicts"
-            width={1118}
-            height={1092}
-            className="rounded-md border border-line"
-          />
-          <figcaption className="mt-1.5 text-xs text-ink-faint">Issues tab after build 3: six pending conflicts.</figcaption>
-        </figure>
-        <figure>
-          <Image
-            src="/screenshots/issues-after-resolved.jpg"
-            alt="Sanity Context Issues tab with all six conflicts resolved"
-            width={1118}
-            height={1092}
-            className="rounded-md border border-line"
-          />
-          <figcaption className="mt-1.5 text-xs text-ink-faint">The same tab after resolving each conflict.</figcaption>
-        </figure>
-      </div>
-      <figure className="mt-4">
-        <Image
-          src="/screenshots/entry-boolean-solvers-final.jpg"
-          alt="Rebuilt Knowledge Base entry showing boolean solver identifiers by Blender version"
-          width={1092}
-          height={1114}
-          className="rounded-md border border-line"
-        />
-        <figcaption className="mt-1.5 text-xs text-ink-faint">
-          The rebuilt entry: solver values per version range, with the old form kept and labeled.
-        </figcaption>
-      </figure>
-      <p className="mt-4 text-sm text-ink-dim">
-        One lesson: tutorials that carry an &ldquo;intentionally outdated&rdquo; banner produce zero
-        conflicts, because the build reads the banner and files them as history. Real stale tutorials
-        have no banner, so neither do ours.
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+        <li>
+          <strong>The outline was a token tax.</strong> It was re-sent with every model call and made
+          up about 80% of the 11,878 input tokens per answer. It is now rendered per target version,
+          one line per file with a few keywords.
+        </li>
+        <li>
+          <strong>Search returned documents the answer could not use.</strong> 17 of 75 hits were
+          from releases newer than the target and 7 were old tutorials. Search is now limited in SQL
+          to the target release and older, and never returns a tutorial.
+        </li>
+        <li>
+          <strong>Most database queries paid for a new connection.</strong> 71% of the query spans
+          took 1 to 1.9 seconds instead of 0.26, because the connection was closed between two model
+          calls. It is now kept open and warmed while the first model call runs.
+        </li>
+      </ul>
+      <p className="mt-3 text-sm leading-relaxed">
+        After the fixes the agent passes 34 of 36 answers (29 before), with 43% fewer input tokens
+        and about a quarter less latency. One fix made things worse first: the trimmed outline
+        dropped the titles, and the agent stopped opening the 2.80 notes one question needs. That
+        intermediate result is kept. The numbers for every step, failures included, are on the{" "}
+        <Link href="/eval" className="underline hover:text-accent">
+          eval page
+        </Link>
+        .
       </p>
 
       <H2>Honesty rules</H2>
       <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
-        <li>Every answer lists the Knowledge Base entries it read.</li>
+        <li>Every answer lists the Knowledge Base paths it read, and only those.</li>
         <li>
           If the Knowledge Base does not cover a question, the agent says so. When it covers only part
           of it, the rest may come from the model&apos;s own knowledge, but every such code section is
@@ -131,11 +127,22 @@ scripts/eval.ts ─► agent + baseline ─► blender -b --python ─► evalRu
           <Link href="/eval" className="underline hover:text-accent">
             Eval results
           </Link>{" "}
-          come from real headless-Blender runs and are shown as they ran, including failures. Baseline
-          and bpy-compass share the same model, provider, temperature, system prompt and user prompt;
-          the only difference is that the baseline has no Knowledge Base.
+          come from real headless-Blender runs and are shown as they ran. The plain model and
+          bpy-compass share the same model, provider, temperature, output contract and user prompt;
+          the only difference is that the plain model has no Knowledge Base.
         </li>
       </ul>
+
+      <H2>History</H2>
+      <p className="text-sm leading-relaxed text-ink-dim">
+        The first version of bpy-compass read its Knowledge Base through Sanity Context and was an
+        entry for the DEV Sanity Challenge (
+        <a href={SANITY_POST_URL} className="underline hover:text-accent">
+          write-up
+        </a>
+        ). The Knowledge Base has since moved to Postgres, so eval numbers from that version and
+        from this one are not directly comparable.
+      </p>
     </article>
   );
 }

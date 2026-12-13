@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   title: "bpy-compass",
   description:
-    "Blender Python answers that match your Blender version, read from a Sanity Context Knowledge Base built from official release notes.",
+    "Blender Python answers that match your Blender version, read from a Knowledge Base built from official release notes, with every agent run traced.",
   metadataBase: new URL("https://bpy-compass.vercel.app"),
   openGraph: {
     title: "bpy-compass",
@@ -56,9 +56,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:py-10">{children}</main>
         <footer className="border-t border-line px-4 py-4 text-xs text-ink-faint">
           <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2">
-            <span>Answers are grounded in a Sanity Context Knowledge Base; code it does not back is marked <code>{NOT_IN_KB_MARKER}</code>.</span>
+            <span>Answers are grounded in a Knowledge Base of official release notes; code it does not back is marked <code>{NOT_IN_KB_MARKER}</code>.</span>
             <span>
-              DEV Sanity Challenge, Path One.{" "}
+              Every agent run is traced with Sentry.{" "}
               <a href="https://github.com/Rustam335/bpy-compass" className="underline hover:text-ink">
                 Source on GitHub
               </a>

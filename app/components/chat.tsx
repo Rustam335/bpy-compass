@@ -4,7 +4,9 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { useState, type FormEvent } from "react";
 import { buildUserPrompt, SUPPORTED_VERSIONS, type BlenderVersion } from "@/lib/prompt";
+import { chatMetadataOf, toolActivityOf } from "@/lib/tool-activity";
 import { AnswerPanels } from "./answer";
+import { ToolActivityPanel } from "./tool-activity";
 
 const EXAMPLES = [
   "Join two meshes with a boolean union and apply it.",
@@ -20,7 +22,21 @@ const VERSION_NOTE: Record<BlenderVersion, string> = {
   "5.0": "EEVEE id and solver names change again",
 };
 
-const transport = new DefaultChatTransport({ api: "/api/chat" });
+const CONVERSATION_KEY = "bpy-compass.conversation";
+
+/** One id per browser tab session, so Sentry groups the turns of a chat into one conversation. */
+function conversationId(): string {
+  const existing = sessionStorage.getItem(CONVERSATION_KEY);
+  if (existing) return existing;
+  const created = crypto.randomUUID();
+  sessionStorage.setItem(CONVERSATION_KEY, created);
+  return created;
+}
+
+const transport = new DefaultChatTransport({
+  api: "/api/chat",
+  headers: () => ({ "x-conversation-id": conversationId() }),
+});
 
 function textOf(message: UIMessage): string {
   return message.parts
@@ -143,6 +159,8 @@ export function Chat() {
 
   const answerText = lastAssistant ? textOf(lastAssistant) : "";
   const reads = lastAssistant ? toolReads(lastAssistant) : [];
+  const activity = lastAssistant ? toolActivityOf(lastAssistant.parts) : [];
+  const metadata = chatMetadataOf(lastAssistant?.metadata);
 
   return (
     <section className="space-y-6">
@@ -246,6 +264,8 @@ export function Chat() {
               </aside>
             )}
           </div>
+
+          {lastAssistant && <ToolActivityPanel activity={activity} metadata={metadata} isStreaming={isBusy} />}
 
           {!isBusy && answerText && (!showStale || (!staleBusy && !staleAnswer)) && (
             <button

@@ -1,0 +1,19 @@
+{
+  "id": "testCase-boolean-apply-45",
+  "order": 4,
+  "question": "Add a UV sphere, then add a Boolean modifier in UNION mode on the object named 'Cube' using the sphere as the cutter, and apply the modifier so the union is baked into Cube's mesh.",
+  "targetVersion": "4.5",
+  "assert": "04-boolean-apply-45.py",
+  "expectApiChanges": [
+    {
+      "kind": "removed",
+      "replacement": "bpy.types.Context.temp_override",
+      "symbol": "bpy.ops.<op>(override_dict, ...)"
+    },
+    {
+      "kind": "added",
+      "replacement": "",
+      "symbol": "bpy.types.BooleanModifier.solver == \"MANIFOLD\""
+    }
+  ]
+}

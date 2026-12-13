@@ -1,0 +1,14 @@
+{
+  "id": "testCase-link-object-45",
+  "order": 1,
+  "question": "Create a new mesh object from a single triangle (three vertices, one face), name the object 'Tri', and link it to the current scene so it is visible.",
+  "targetVersion": "4.5",
+  "assert": "01-link-object-45.py",
+  "expectApiChanges": [
+    {
+      "kind": "removed",
+      "replacement": "bpy.types.Collection.objects.link",
+      "symbol": "bpy.types.Scene.objects.link"
+    }
+  ]
+}

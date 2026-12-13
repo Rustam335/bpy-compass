@@ -6,7 +6,7 @@
  *  - WATCH OUT names every expected API change that is a trap (removed, renamed or changed
  *    behavior; an "added" API is context the output contract does not ask for);
  *  - SOURCES lists at least one Knowledge Base entry, and only entries that were actually
- *    read through knowledge_base_read during the answer.
+ *    read through read_docs during the answer.
  *
  * The WATCH OUT check is keyword-based on purpose: an `apiChange` symbol such as
  * `bpy.types.Scene.objects.link` is reduced to its last identifier (`link`) or, when the
@@ -117,7 +117,7 @@ export function checkSources(sources: string | null, readPaths: string[]): strin
 
 /**
  * Check the WATCH OUT and SOURCES blocks of one answer.
- * `readPaths` is the list of entry paths passed to knowledge_base_read during the answer, or
+ * `readPaths` is the list of entry paths passed to read_docs during the answer, or
  * null for a contender without a Knowledge Base (the sources check is then not applicable).
  */
 export function checkContract(opts: { answer: string; expected: ExpectedApiChange[]; readPaths: string[] | null }): ContractResult {

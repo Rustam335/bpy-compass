@@ -1,0 +1,14 @@
+{
+  "id": "testCase-auto-smooth-45",
+  "order": 8,
+  "question": "Make the mesh of the object named 'Cube' shade smooth while keeping edges sharp where the angle between faces is above 30 degrees (smooth by angle).",
+  "targetVersion": "4.5",
+  "assert": "08-auto-smooth-45.py",
+  "expectApiChanges": [
+    {
+      "kind": "removed",
+      "replacement": "bpy.ops.object.shade_smooth_by_angle (4.2+) / sharp_edge attribute",
+      "symbol": "bpy.types.Mesh.use_auto_smooth / auto_smooth_angle"
+    }
+  ]
+}

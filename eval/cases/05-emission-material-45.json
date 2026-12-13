@@ -1,0 +1,14 @@
+{
+  "id": "testCase-emission-material-45",
+  "order": 5,
+  "question": "Create a material named 'Glow' whose Principled BSDF emits orange light with emission strength 5, and assign it to the object named 'Cube'.",
+  "targetVersion": "4.5",
+  "assert": "05-emission-material-45.py",
+  "expectApiChanges": [
+    {
+      "kind": "renamed",
+      "replacement": "inputs[\"Emission Color\"] and inputs[\"Emission Strength\"]",
+      "symbol": "ShaderNodeBsdfPrincipled.inputs[\"Emission\"]"
+    }
+  ]
+}

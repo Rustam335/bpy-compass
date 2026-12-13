@@ -7,7 +7,7 @@
  * Issue #6: model, provider and temperature come from the displayed records, not from the
  * constants currently loaded on the server.
  */
-import type { EvalRunDoc } from "./sanity";
+import type { EvalRunDoc } from "./eval-types";
 
 export type Contender = EvalRunDoc["contender"];
 
@@ -125,7 +125,11 @@ function distinct(values: (string | number | null | undefined)[]): string[] {
 }
 
 export function provenance(rows: EvalRow[]): Provenance {
-  const docs = rows.flatMap((r) => [r.baseline, r.compass]).filter((d): d is EvalRunDoc => Boolean(d));
+  return provenanceOf(rows.flatMap((r) => [r.baseline, r.compass]).filter((d): d is EvalRunDoc => Boolean(d)));
+}
+
+/** Provenance of any group of records, e.g. every run of every set shown on /eval. */
+export function provenanceOf(docs: EvalRunDoc[]): Provenance {
   const models = distinct(docs.map((d) => d.modelId));
   const providers = distinct(docs.map((d) => d.provider));
   const temperatures = distinct(docs.map((d) => d.temperature));

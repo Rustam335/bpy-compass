@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { blenderReason, failureReason, passRate, provenance, runIdOf, selectRun, type TestCaseRef } from "../lib/eval-runs";
-import type { EvalRunDoc } from "../lib/sanity";
+import type { EvalRunDoc } from "../lib/eval-types";
 
 const CASES: TestCaseRef[] = [
   { _id: "testCase-a", order: 1, question: "A?", targetVersion: "4.5" },

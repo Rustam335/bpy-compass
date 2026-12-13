@@ -1,0 +1,14 @@
+{
+  "id": "testCase-node-group-sockets-45",
+  "order": 6,
+  "question": "Create a Geometry Nodes node group named 'MyGroup' with a Geometry input socket, a Float input socket named 'Scale', and a Geometry output socket.",
+  "targetVersion": "4.5",
+  "assert": "06-node-group-sockets-45.py",
+  "expectApiChanges": [
+    {
+      "kind": "removed",
+      "replacement": "bpy.types.NodeTree.interface.new_socket",
+      "symbol": "bpy.types.NodeTree.inputs.new / outputs.new"
+    }
+  ]
+}

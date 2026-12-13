@@ -1,0 +1,14 @@
+{
+  "id": "testCase-boolean-fast-solver-45",
+  "order": 11,
+  "question": "Add a second cube as a cutter, then add a Boolean modifier in DIFFERENCE mode on the object named 'Cube' using the fast (non-exact) solver. Do not apply it.",
+  "targetVersion": "4.5",
+  "assert": "11-boolean-fast-solver-45.py",
+  "expectApiChanges": [
+    {
+      "kind": "added",
+      "replacement": "",
+      "symbol": "bpy.types.BooleanModifier.solver == \"MANIFOLD\""
+    }
+  ]
+}

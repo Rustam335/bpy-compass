@@ -1,0 +1,19 @@
+{
+  "id": "testCase-select-active-45",
+  "order": 2,
+  "question": "Deselect everything, then select only the object named 'Cube' and make it the active object.",
+  "targetVersion": "4.5",
+  "assert": "02-select-active-45.py",
+  "expectApiChanges": [
+    {
+      "kind": "removed",
+      "replacement": "bpy.types.Object.select_set / select_get",
+      "symbol": "bpy.types.Object.select"
+    },
+    {
+      "kind": "removed",
+      "replacement": "bpy.types.ViewLayer.objects.active",
+      "symbol": "bpy.types.Scene.objects.active"
+    }
+  ]
+}

@@ -13,3 +13,9 @@ test("--only without a positive integer refuses to run instead of running everyt
     assert.throws(() => parseArgs(argv), /--only expects a positive integer/, argv.join(" "));
   }
 });
+
+test("--label is stored and needs a value", () => {
+  assert.deepEqual(parseArgs(["--label", "baseline-1", "--only", "2"]), { dryRun: false, only: 2, label: "baseline-1" });
+  assert.throws(() => parseArgs(["--label"]), /--label expects a value/);
+  assert.throws(() => parseArgs(["--label", "--dry-run"]), /--label expects a value/);
+});

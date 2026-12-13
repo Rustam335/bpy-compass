@@ -1,0 +1,14 @@
+{
+  "id": "testCase-export-obj-45",
+  "order": 7,
+  "question": "Export only the selected objects to a Wavefront OBJ file. The output path is given by the environment variable BPY_OUT_OBJ (read it with os.environ). Select the object named 'Cube' first.",
+  "targetVersion": "4.5",
+  "assert": "07-export-obj-45.py",
+  "expectApiChanges": [
+    {
+      "kind": "removed",
+      "replacement": "bpy.ops.wm.obj_export",
+      "symbol": "bpy.ops.export_scene.obj"
+    }
+  ]
+}

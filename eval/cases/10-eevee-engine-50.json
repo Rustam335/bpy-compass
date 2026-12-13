@@ -1,0 +1,14 @@
+{
+  "id": "testCase-eevee-engine-50",
+  "order": 10,
+  "question": "Set the render engine to EEVEE and the render resolution to 640 by 480 pixels.",
+  "targetVersion": "5.0",
+  "assert": "10-eevee-engine-50.py",
+  "expectApiChanges": [
+    {
+      "kind": "renamed",
+      "replacement": "\"BLENDER_EEVEE\"",
+      "symbol": "bpy.types.RenderSettings.engine == \"BLENDER_EEVEE_NEXT\""
+    }
+  ]
+}

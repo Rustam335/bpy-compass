@@ -1,0 +1,19 @@
+{
+  "id": "testCase-matrix-world-45",
+  "order": 3,
+  "question": "Move the object named 'Cube' to location (1, 2, 3), then print the world-space position of each of its vertices by transforming the local coordinates with the object's world matrix.",
+  "targetVersion": "4.5",
+  "assert": "03-matrix-world-45.py",
+  "expectApiChanges": [
+    {
+      "kind": "behavior",
+      "replacement": "@ operator (PEP 465)",
+      "symbol": "mathutils.Matrix.__mul__"
+    },
+    {
+      "kind": "removed",
+      "replacement": "bpy.types.ViewLayer.update",
+      "symbol": "bpy.types.Scene.update"
+    }
+  ]
+}

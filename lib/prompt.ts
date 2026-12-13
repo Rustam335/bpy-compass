@@ -42,11 +42,11 @@ SOURCES
 `.trim();
 
 const KNOWLEDGE_BASE_RULES = [
-  "1. Ground the answer in the Knowledge Base: call knowledge_base_read (arguments: knowledgeBase id, paths copied verbatim from the outline, max 20) before answering, and prefer what you read over what you remember.",
-  "2. Cite the KB entry path for every claim in WATCH OUT and list every path you read under SOURCES.",
+  "1. Ground the answer in the Knowledge Base: call read_docs (paths copied verbatim from the outline or from search_docs results, max 20) before answering, and prefer what you read over what you remember. Use search_docs (query) when the outline does not make the right document obvious.",
+  "2. Cite the KB entry path for every claim in WATCH OUT and list every path you read under SOURCES. A path counts as a source only if read_docs returned its content in this conversation: a path you only saw in the outline or in search_docs results is not a source. Read it first, or leave it out and mark the claim [source: memory].",
   "3. If the Knowledge Base does not cover the question, say so plainly. Never invent APIs.",
   `   If it covers only part of the question, you may still write the rest from general knowledge, but every code section that is not backed by an entry you read MUST begin with its own comment line \`${NOT_IN_KB_MARKER} <what>\` placed INSIDE the indented script, directly above that section (never as a block after the script), and must not be cited in WATCH OUT as if it were.`,
-  "4. When sources disagree, official release notes are ground truth; mention the old form and the version it stopped working in.",
+  "4. When sources disagree, official release notes are ground truth; documents under stale/ are old tutorials and never win. Mention the old form and the version it stopped working in.",
 ];
 
 const NO_KNOWLEDGE_BASE_RULES = [
@@ -58,13 +58,12 @@ const NO_KNOWLEDGE_BASE_RULES = [
 export interface SystemPromptOptions {
   version: string;
   outline?: string;
-  knowledgeBaseId?: string;
   /** false = baseline contender: same contract, no Knowledge Base. Default true. */
   knowledgeBase?: boolean;
 }
 
 export function buildSystemPrompt(opts: SystemPromptOptions): string {
-  const { version, outline, knowledgeBaseId, knowledgeBase = true } = opts;
+  const { version, outline, knowledgeBase = true } = opts;
   const rules = knowledgeBase ? KNOWLEDGE_BASE_RULES : NO_KNOWLEDGE_BASE_RULES;
   return [
     "You are bpy-compass, a version-aware assistant for Blender Python (bpy) scripting.",
@@ -74,9 +73,8 @@ export function buildSystemPrompt(opts: SystemPromptOptions): string {
     ...rules,
     "",
     OUTPUT_FORMAT,
-    knowledgeBase && knowledgeBaseId ? `\nKnowledge Base id for knowledge_base_read: ${knowledgeBaseId}` : "",
     knowledgeBase && outline
-      ? `\nKnowledge Base outline (copy paths verbatim when calling knowledge_base_read):\n${outline}`
+      ? `\nKnowledge Base outline (paths for read_docs):\n${outline}`
       : "",
   ].join("\n");
 }

@@ -1,0 +1,813 @@
+[
+ {
+  "path": "2.80/api-changes.md",
+  "title": "Blender 2.80: curated bpy API changes",
+  "version": "2.80",
+  "keywords": [
+   "bpy.types.Scene.objects.link",
+   "bpy.types.Object.select",
+   "bpy.types.Scene.objects.active",
+   "bpy.types.Object.hide",
+   "bpy.types.Scene.update",
+   "mathutils.Matrix.__mul__"
+  ]
+ },
+ {
+  "path": "2.80/release-notes-addons.md",
+  "title": "Blender 2.80: Addon API",
+  "version": "2.80",
+  "keywords": [
+   "Version Info",
+   "Registration",
+   "Module Registration",
+   "Class Registration",
+   "Access (bpy.types)",
+   "Naming",
+   "Class Property Registration"
+  ]
+ },
+ {
+  "path": "2.80/release-notes-animation-api.md",
+  "title": "Blender 2.80: Animation & Rigging API",
+  "version": "2.80",
+  "keywords": [
+   "Fix in PoseBone.bone Behavior",
+   "Bone Matrix Utilities",
+   "Keyframing Utilities",
+   "Misc"
+  ]
+ },
+ {
+  "path": "2.80/release-notes-draw-api.md",
+  "title": "Blender 2.80: Draw API",
+  "version": "2.80",
+  "keywords": [
+   "OpenGL Core Profile",
+   "GPU module"
+  ]
+ },
+ {
+  "path": "2.80/release-notes-mesh-api.md",
+  "title": "Blender 2.80: Mesh API",
+  "version": "2.80",
+  "keywords": [
+   "Mesh Tesselation",
+   "BMesh Module",
+   "Operator Enumerators and Flags",
+   "Skin Root Vertices"
+  ]
+ },
+ {
+  "path": "2.80/release-notes-modules.md",
+  "title": "Blender 2.80: Helper Modules",
+  "version": "2.80",
+  "keywords": [
+   "Shader Node Import / Export",
+   "Noise Module",
+   "Noise and Metric Enumerators",
+   "Noise Type Naming",
+   "Orientation Helper",
+   "Removed Modules"
+  ]
+ },
+ {
+  "path": "2.80/release-notes-preferences-api.md",
+  "title": "Blender 2.80: Preferences API",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-scene-and-object-api.md",
+  "title": "Blender 2.80: Scene and Object API",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-scene-and-object-api.md#adding-objects",
+  "title": "Blender 2.80: Scene and Object API › Adding Objects",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-scene-and-object-api.md#base-and-context-override",
+  "title": "Blender 2.80: Scene and Object API › Base and context override",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-scene-and-object-api.md#instancing",
+  "title": "Blender 2.80: Scene and Object API › Instancing",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-scene-and-object-api.md#multi-object-modes",
+  "title": "Blender 2.80: Scene and Object API › Multi-Object Modes",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-scene-and-object-api.md#object-selection-and-hiding",
+  "title": "Blender 2.80: Scene and Object API › Object Selection and Hiding",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-scene-and-object-api.md#scene-update",
+  "title": "Blender 2.80: Scene and Object API › Scene update",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-scene-and-object-api.md#view-layer-collection",
+  "title": "Blender 2.80: Scene and Object API › View Layer & Collection",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-timer-api.md",
+  "title": "Blender 2.80: Timer API",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-ui-api.md",
+  "title": "Blender 2.80: User Interface API",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-ui-api.md#buttons-and-panels",
+  "title": "Blender 2.80: User Interface API › Buttons and Panels",
+  "version": "2.80",
+  "keywords": [
+   "Single Column Layout",
+   "Sub Panels"
+  ]
+ },
+ {
+  "path": "2.80/release-notes-ui-api.md#icons",
+  "title": "Blender 2.80: User Interface API › Icons",
+  "version": "2.80",
+  "keywords": [
+   "Renamed",
+   "Removed",
+   "Added"
+  ]
+ },
+ {
+  "path": "2.80/release-notes-ui-api.md#toolbar",
+  "title": "Blender 2.80: User Interface API › Toolbar",
+  "version": "2.80"
+ },
+ {
+  "path": "2.80/release-notes-ui-design.md",
+  "title": "Blender 2.80: ui_design",
+  "version": "2.80",
+  "keywords": [
+   "Old addons",
+   "Commands",
+   "Tools",
+   "Toolbar Icons",
+   "Properties",
+   "Templates",
+   "All of the Above"
+  ]
+ },
+ {
+  "path": "2.80/release-notes.md",
+  "title": "Blender 2.80: Python API Changes",
+  "version": "2.80",
+  "keywords": [
+   "Addon API",
+   "Scene and Object API",
+   "Mesh API",
+   "Preferences API",
+   "User Interface API",
+   "Adapting Your Addon for the 2.8 User Interface",
+   "Draw API",
+   "Timer API",
+   "Animation & Rigging API",
+   "Helper Modules",
+   "Renaming",
+   "Keyword Only Arguments",
+   "Matrix Multiplication",
+   "In Place Matrix Multiplication"
+  ]
+ },
+ {
+  "path": "3.6/release-notes.md",
+  "title": "Python API & Text Editor",
+  "version": "3.6",
+  "keywords": [
+   "Custom Script Directories",
+   "Blender Handlers",
+   "Internal Mesh Format",
+   "Other Changes"
+  ]
+ },
+ {
+  "path": "4.0/api-changes.md",
+  "title": "Blender 4.0: curated bpy API changes",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/api-changes.md#bpy-ops-export-scene-obj",
+  "title": "Blender 4.0: curated bpy API changes › bpy.ops.export_scene.obj",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/api-changes.md#bpy-ops-import-scene-obj",
+  "title": "Blender 4.0: curated bpy API changes › bpy.ops.import_scene.obj",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/api-changes.md#bpy-ops-op-override-dict",
+  "title": "Blender 4.0: curated bpy API changes › bpy.ops.<op>(override_dict, ...)",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/api-changes.md#bpy-types-bone-layers-armature-layers-posebone-bone-group",
+  "title": "Blender 4.0: curated bpy API changes › bpy.types.Bone.layers / Armature.layers / PoseBone.bone_group",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/api-changes.md#bpy-types-mesh-calc-normals",
+  "title": "Blender 4.0: curated bpy API changes › bpy.types.Mesh.calc_normals",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/api-changes.md#bpy-types-nodetree-inputs-new-outputs-new",
+  "title": "Blender 4.0: curated bpy API changes › bpy.types.NodeTree.inputs.new / outputs.new",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/api-changes.md#shadernodebsdfprincipled-inputs-emission",
+  "title": "Blender 4.0: curated bpy API changes › ShaderNodeBsdfPrincipled.inputs[\"Emission\"]",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/api-changes.md#shadernodebsdfprincipled-inputs-specular",
+  "title": "Blender 4.0: curated bpy API changes › ShaderNodeBsdfPrincipled.inputs[\"Specular\"]",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/api-changes.md#shadernodebsdfprincipled-inputs-subsurface-color",
+  "title": "Blender 4.0: curated bpy API changes › ShaderNodeBsdfPrincipled.inputs[\"Subsurface Color\"]",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md",
+  "title": "Blender 4.0: Python API",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#additions",
+  "title": "Blender 4.0: Python API › Additions",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes",
+  "title": "Blender 4.0: Python API › Breaking changes",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-animation",
+  "title": "Blender 4.0: Python API › Breaking changes › Animation",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-armatures",
+  "title": "Blender 4.0: Python API › Breaking changes › Armatures",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-asset-system",
+  "title": "Blender 4.0: Python API › Breaking changes › Asset System",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-blender-application-bpy-app",
+  "title": "Blender 4.0: Python API › Breaking changes › Blender Application (`bpy.app`)",
+  "version": "4.0",
+  "keywords": [
+   "Blender Application (bpy.app)"
+  ]
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-blender-operators-bpy-ops",
+  "title": "Blender 4.0: Python API › Breaking changes › Blender Operators (`bpy.ops`)",
+  "version": "4.0",
+  "keywords": [
+   "Blender Operators (bpy.ops)"
+  ]
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-curves",
+  "title": "Blender 4.0: Python API › Breaking changes › Curves",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-font-module-blf",
+  "title": "Blender 4.0: Python API › Breaking changes › Font Module (`blf`)",
+  "version": "4.0",
+  "keywords": [
+   "Font Module (blf)"
+  ]
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-gpu-module-gpu",
+  "title": "Blender 4.0: Python API › Breaking changes › GPU Module (`gpu`)",
+  "version": "4.0",
+  "keywords": [
+   "GPU Module (gpu)"
+  ]
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-import-export",
+  "title": "Blender 4.0: Python API › Breaking changes › Import/Export",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-lights",
+  "title": "Blender 4.0: Python API › Breaking changes › Lights",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-mesh",
+  "title": "Blender 4.0: Python API › Breaking changes › Mesh",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-misc",
+  "title": "Blender 4.0: Python API › Breaking changes › Misc",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-node-groups",
+  "title": "Blender 4.0: Python API › Breaking changes › Node Groups",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-nodes",
+  "title": "Blender 4.0: Python API › Breaking changes › Nodes",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-particle-system",
+  "title": "Blender 4.0: Python API › Breaking changes › Particle System",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-sequencer",
+  "title": "Blender 4.0: Python API › Breaking changes › Sequencer",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-shader-nodes",
+  "title": "Blender 4.0: Python API › Breaking changes › Shader Nodes",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#breaking-changes-window-manager",
+  "title": "Blender 4.0: Python API › Breaking changes › Window Manager",
+  "version": "4.0"
+ },
+ {
+  "path": "4.0/release-notes.md#hydra-render-delegates",
+  "title": "Blender 4.0: Python API › Hydra Render Delegates",
+  "version": "4.0"
+ },
+ {
+  "path": "4.1/api-changes.md",
+  "title": "Blender 4.1: curated bpy API changes",
+  "version": "4.1",
+  "keywords": [
+   "bpy.types.Mesh.use_auto_smooth / auto_smooth_angle",
+   "bpy.types.Mesh.calc_normals_split / create_normals_split / free_normals_split"
+  ]
+ },
+ {
+  "path": "4.1/release-notes.md",
+  "title": "Blender 4.1: Python API",
+  "version": "4.1"
+ },
+ {
+  "path": "4.1/release-notes.md#additions",
+  "title": "Blender 4.1: Python API › Additions",
+  "version": "4.1"
+ },
+ {
+  "path": "4.1/release-notes.md#breaking-changes",
+  "title": "Blender 4.1: Python API › Breaking Changes",
+  "version": "4.1",
+  "keywords": [
+   "Foreach",
+   "Light Probes",
+   "Mesh",
+   "Material",
+   "Sequencer",
+   "View Layer",
+   "Nodes",
+   "Grease Pencil Brushes"
+  ]
+ },
+ {
+  "path": "4.1/release-notes.md#enum-id-properties",
+  "title": "Blender 4.1: Python API › Enum ID Properties",
+  "version": "4.1"
+ },
+ {
+  "path": "4.1/release-notes.md#layout-panels",
+  "title": "Blender 4.1: Python API › Layout Panels",
+  "version": "4.1"
+ },
+ {
+  "path": "4.1/release-notes.md#python-3-11",
+  "title": "Blender 4.1: Python API › Python 3.11",
+  "version": "4.1"
+ },
+ {
+  "path": "4.1/release-notes.md#shape-key-locks",
+  "title": "Blender 4.1: Python API › Shape Key Locks",
+  "version": "4.1"
+ },
+ {
+  "path": "4.2/api-changes.md",
+  "title": "Blender 4.2: curated bpy API changes",
+  "version": "4.2",
+  "keywords": [
+   "bpy.types.RenderSettings.engine == \"BLENDER_EEVEE\"",
+   "bpy.types.Material.blend_method",
+   "bpy.types.Light.cycles.cast_shadow"
+  ]
+ },
+ {
+  "path": "4.2/release-notes.md",
+  "title": "Blender 4.2 LTS: Python API",
+  "version": "4.2"
+ },
+ {
+  "path": "4.2/release-notes.md#add-on-packaging",
+  "title": "Blender 4.2 LTS: Python API › Add-on Packaging",
+  "version": "4.2"
+ },
+ {
+  "path": "4.2/release-notes.md#additions",
+  "title": "Blender 4.2 LTS: Python API › Additions",
+  "version": "4.2",
+  "keywords": [
+   "Online Access",
+   "bpy.app Module",
+   "bpy.utils Module",
+   "Animation",
+   "Layout Panels",
+   "Exporters",
+   "Modal Operators",
+   "Handlers",
+   "UI"
+  ]
+ },
+ {
+  "path": "4.2/release-notes.md#breaking-changes",
+  "title": "Blender 4.2 LTS: Python API › Breaking changes",
+  "version": "4.2"
+ },
+ {
+  "path": "4.2/release-notes.md#breaking-changes-bpy-utils-module",
+  "title": "Blender 4.2 LTS: Python API › Breaking changes › `bpy.utils` Module",
+  "version": "4.2",
+  "keywords": [
+   "bpy.utils Module"
+  ]
+ },
+ {
+  "path": "4.2/release-notes.md#breaking-changes-image-object-operators",
+  "title": "Blender 4.2 LTS: Python API › Breaking changes › Image Object Operators",
+  "version": "4.2"
+ },
+ {
+  "path": "4.2/release-notes.md#breaking-changes-nodes",
+  "title": "Blender 4.2 LTS: Python API › Breaking changes › Nodes",
+  "version": "4.2"
+ },
+ {
+  "path": "4.2/release-notes.md#breaking-changes-render-settings",
+  "title": "Blender 4.2 LTS: Python API › Breaking changes › Render Settings",
+  "version": "4.2"
+ },
+ {
+  "path": "4.2/release-notes.md#breaking-changes-statically-typed-idproperties",
+  "title": "Blender 4.2 LTS: Python API › Breaking changes › Statically Typed IDProperties",
+  "version": "4.2"
+ },
+ {
+  "path": "4.4/api-changes.md",
+  "title": "Blender 4.4: curated bpy API changes",
+  "version": "4.4",
+  "keywords": [
+   "bpy.types.Action.fcurves / Action.groups / Action.id_root",
+   "bpy.types.Sequence / SequenceEditor.sequences / context.selected_sequences"
+  ]
+ },
+ {
+  "path": "4.4/release-notes.md",
+  "title": "Blender 4.4: Python API",
+  "version": "4.4"
+ },
+ {
+  "path": "4.4/release-notes.md#additions",
+  "title": "Blender 4.4: Python API › Additions",
+  "version": "4.4",
+  "keywords": [
+   "bpy.app",
+   "Grease Pencil",
+   "Curves",
+   "Nodes",
+   "Masks Points"
+  ]
+ },
+ {
+  "path": "4.4/release-notes.md#blender-as-a-python-module",
+  "title": "Blender 4.4: Python API › Blender as a Python Module",
+  "version": "4.4"
+ },
+ {
+  "path": "4.4/release-notes.md#breaking-changes",
+  "title": "Blender 4.4: Python API › Breaking Changes",
+  "version": "4.4",
+  "keywords": [
+   "Subclassing Blender Types",
+   "Paint",
+   "GPU",
+   "Grease Pencil",
+   "Video Sequencer",
+   "User Interface",
+   "Actions",
+   "Compositor"
+  ]
+ },
+ {
+  "path": "4.4/release-notes.md#slotted-actions",
+  "title": "Blender 4.4: Python API › Slotted Actions",
+  "version": "4.4"
+ },
+ {
+  "path": "4.4/release-notes.md#slotted-actions-additions",
+  "title": "Blender 4.4: Python API › Slotted Actions › Additions",
+  "version": "4.4"
+ },
+ {
+  "path": "4.4/release-notes.md#slotted-actions-breaking",
+  "title": "Blender 4.4: Python API › Slotted Actions › Breaking",
+  "version": "4.4"
+ },
+ {
+  "path": "4.4/release-notes.md#slotted-actions-deprecated",
+  "title": "Blender 4.4: Python API › Slotted Actions › Deprecated",
+  "version": "4.4"
+ },
+ {
+  "path": "4.4/release-notes.md#video-sequencer-strips",
+  "title": "Blender 4.4: Python API › Video Sequencer Strips",
+  "version": "4.4",
+  "keywords": [
+   "Breaking",
+   "Deprecated"
+  ]
+ },
+ {
+  "path": "4.5/api-changes.md",
+  "title": "Blender 4.5: curated bpy API changes",
+  "version": "4.5",
+  "keywords": [
+   "bpy.types.BooleanModifier.solver == \"MANIFOLD\""
+  ]
+ },
+ {
+  "path": "4.5/release-notes.md",
+  "title": "Blender 4.5 LTS: Python API",
+  "version": "4.5"
+ },
+ {
+  "path": "4.5/release-notes.md#additions",
+  "title": "Blender 4.5 LTS: Python API › Additions",
+  "version": "4.5",
+  "keywords": [
+   "User Interface",
+   "Window Manager",
+   "Pipeline & I/O",
+   "blf",
+   "bpy.app",
+   "imbuf",
+   "Sculpt",
+   "GeometrySet",
+   "Lights",
+   "Nodes",
+   "Grease Pencil"
+  ]
+ },
+ {
+  "path": "4.5/release-notes.md#breaking-changes",
+  "title": "Blender 4.5 LTS: Python API › Breaking Changes",
+  "version": "4.5",
+  "keywords": [
+   "gpu",
+   "Video Sequencer",
+   "Render Paths",
+   "Shaders",
+   "Image & Movies"
+  ]
+ },
+ {
+  "path": "5.0/api-changes.md",
+  "title": "Blender 5.0: curated bpy API changes",
+  "version": "5.0",
+  "keywords": [
+   "bpy.types.RenderSettings.engine == \"BLENDER_EEVEE_NEXT\"",
+   "bpy.types.BooleanModifier.solver == \"FAST\"",
+   "bpy.types.Action.fcurves",
+   "bpy.types.Scene.node_tree"
+  ]
+ },
+ {
+  "path": "5.0/release-notes.md",
+  "title": "Blender 5.0: Python API",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#additions",
+  "title": "Blender 5.0: Python API › Additions",
+  "version": "5.0",
+  "keywords": [
+   "Pipeline & I/O",
+   "Rendering",
+   "Context Logging",
+   "Working Color Space",
+   "mathutils",
+   "Core"
+  ]
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes",
+  "title": "Blender 5.0: Python API › Breaking Changes",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-alembic",
+  "title": "Blender 5.0: Python API › Breaking Changes › Alembic",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-animation-rigging",
+  "title": "Blender 5.0: Python API › Breaking Changes › Animation & Rigging",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-annotations-grease-pencil",
+  "title": "Blender 5.0: Python API › Breaking Changes › Annotations & Grease Pencil",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-assets",
+  "title": "Blender 5.0: Python API › Breaking Changes › Assets",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-bundled-modules-now-private",
+  "title": "Blender 5.0: Python API › Breaking Changes › Bundled Modules Now Private",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-gpu",
+  "title": "Blender 5.0: Python API › Breaking Changes › GPU",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-image",
+  "title": "Blender 5.0: Python API › Breaking Changes › Image",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-image-movies",
+  "title": "Blender 5.0: Python API › Breaking Changes › Image & Movies",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-logging",
+  "title": "Blender 5.0: Python API › Breaking Changes › Logging",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-mathutils",
+  "title": "Blender 5.0: Python API › Breaking Changes › mathutils",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-mesh",
+  "title": "Blender 5.0: Python API › Breaking Changes › Mesh",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-modeling",
+  "title": "Blender 5.0: Python API › Breaking Changes › Modeling",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-nodes",
+  "title": "Blender 5.0: Python API › Breaking Changes › Nodes",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-paint",
+  "title": "Blender 5.0: Python API › Breaking Changes › Paint",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-removal-of-unsupported-access-to-runtime-defined-properties-storage-data",
+  "title": "Blender 5.0: Python API › Breaking Changes › Removal of (Unsupported) Access to Runtime-Defined Properties Storage Data",
+  "version": "5.0",
+  "keywords": [
+   "New get_transform and set_transform bpy.props accessors",
+   "Tips for Extensions and Other Python Code Update",
+   "IDProperties Duplication"
+  ]
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-render",
+  "title": "Blender 5.0: Python API › Breaking Changes › Render",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-theme",
+  "title": "Blender 5.0: Python API › Breaking Changes › Theme",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-usd",
+  "title": "Blender 5.0: Python API › Breaking Changes › USD",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-user-interface",
+  "title": "Blender 5.0: Python API › Breaking Changes › User Interface",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#breaking-changes-vse",
+  "title": "Blender 5.0: Python API › Breaking Changes › VSE",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#deprecation",
+  "title": "Blender 5.0: Python API › Deprecation",
+  "version": "5.0",
+  "keywords": [
+   "GPU",
+   "Shading"
+  ]
+ },
+ {
+  "path": "5.0/release-notes.md#inline-shader-nodes",
+  "title": "Blender 5.0: Python API › Inline Shader Nodes",
+  "version": "5.0"
+ },
+ {
+  "path": "5.0/release-notes.md#pointcaches",
+  "title": "Blender 5.0: Python API › PointCaches",
+  "version": "5.0"
+ },
+ {
+  "path": "stale/add-objects-to-scene-with-python.md",
+  "title": "Add objects to the scene with Python",
+  "version": "stale",
+  "keywords": [
+   "Selecting and hiding objects",
+   "Layers",
+   "Vertex positions in world space",
+   "Lamps"
+  ]
+ },
+ {
+  "path": "stale/batch-export-obj-node-groups-fcurves.md",
+  "title": "Batch export OBJ, build a node group, and read animation curves",
+  "version": "stale",
+  "keywords": [
+   "1. Export every selected mesh as its own OBJ",
+   "2. Create a geometry node group with sockets",
+   "3. Read the animation curves of an object",
+   "4. Put bones on a layer",
+   "5. Compositor nodes",
+   "6. Video sequencer strips"
+  ]
+ },
+ {
+  "path": "stale/boolean-modifier-from-a-script.md",
+  "title": "Boolean union from a script and apply it",
+  "version": "stale",
+  "keywords": [
+   "The two solvers",
+   "Cutting a hole (difference)",
+   "Auto smooth after the boolean",
+   "Recomputing normals"
+  ]
+ },
+ {
+  "path": "stale/emissive-materials-with-python.md",
+  "title": "Make an object glow: emissive materials with Python",
+  "version": "stale",
+  "keywords": [
+   "Make it see-through",
+   "Render with EEVEE"
+  ]
+ }
+]

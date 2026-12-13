@@ -23,6 +23,14 @@ export const MODEL_ID: string = process.env.OPENROUTER_MODEL ?? "z-ai/glm-5.3-fl
 export const PROVIDER: string = process.env.OPENROUTER_PROVIDER ?? "";
 export const TEMPERATURE = 0;
 
+/**
+ * Embedding model for the Knowledge Base (open-weight, via OpenRouter). Pinned: changing it means
+ * re-ingesting, and never between a baseline and an "after" eval run (Sentry brief §4).
+ */
+export const EMBEDDING_MODEL: string = process.env.EMBEDDING_MODEL ?? "baai/bge-m3";
+/** Must match `vector(n)` in db/schema.sql. */
+export const EMBEDDING_DIMENSIONS = 1024;
+
 /** Max tool-loop steps for one answer (cost guard). */
 export const MAX_STEPS = 5;
 /** Max output tokens per answer (cost guard). Reasoning tokens count against this budget. */
@@ -31,6 +39,28 @@ export const MAX_OUTPUT_TOKENS = 4096;
 export const REASONING_MAX_TOKENS = 2048;
 /** Stale mode is pure recall; a small cap keeps it fast. */
 export const STALE_REASONING_MAX_TOKENS = 512;
+
+/**
+ * Which gateway answered. Recorded eval runs must be "openrouter" (direct, pinned provider);
+ * a base-URL override is a dev router whose fallbacks make the reported model untrustworthy.
+ */
+export type Router = "openrouter" | "9router";
+export const ROUTER: Router = process.env.OPENROUTER_BASE_URL ? "9router" : "openrouter";
+
+/**
+ * USD per million tokens, used to derive cost from token counts. Source: OpenRouter's public
+ * endpoint list (GET /api/v1/models/z-ai/glm-5.3-flash/endpoints and /api/v1/embeddings/models),
+ * read 2026-12-11: the list price most providers of this model share, Z.AI included.
+ * Update together with OPENROUTER_PROVIDER.
+ */
+export const PRICE_USD_PER_MTOK = { input: 0.15, output: 0.5, embedding: 0.01 } as const;
+
+export function costUsd(tokens: { input: number; output: number; embedding: number }): number {
+  const usd =
+    (tokens.input * PRICE_USD_PER_MTOK.input + tokens.output * PRICE_USD_PER_MTOK.output + tokens.embedding * PRICE_USD_PER_MTOK.embedding) /
+    1_000_000;
+  return Math.round(usd * 1e8) / 1e8;
+}
 
 export type Contender = "baseline" | "bpy-compass";
 
@@ -63,7 +93,10 @@ export function openRouterRouting() {
  */
 export function createChatModel(opts: { reasoningMaxTokens?: number } = {}) {
   assertValidModelConfig();
-  const openrouter = createOpenRouter({ apiKey: env.openrouter.apiKey() });
+  const openrouter = createOpenRouter({
+    apiKey: env.openrouter.apiKey(),
+    ...(process.env.OPENROUTER_BASE_URL ? { baseURL: process.env.OPENROUTER_BASE_URL } : {}),
+  });
   // The pinned provider cannot disable reasoning, so callers cap it instead. Without a cap GLM
   // once spent the whole output budget thinking and returned no text (finishReason "length").
   const extra = opts.reasoningMaxTokens ? { reasoning: { max_tokens: opts.reasoningMaxTokens } } : {};

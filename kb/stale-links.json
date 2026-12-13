@@ -1,0 +1,110 @@
+{
+ "stale/add-objects-to-scene-with-python.md": [
+  {
+   "path": "2.80/api-changes.md",
+   "version": "2.80",
+   "symbol": "bpy.types.Object.select"
+  },
+  {
+   "path": "4.0/api-changes.md#bpy-types-bone-layers-armature-layers-posebone-bone-group",
+   "version": "4.0",
+   "symbol": "bpy.types.Bone.layers / Armature.layers / PoseBone.bone_group"
+  }
+ ],
+ "stale/batch-export-obj-node-groups-fcurves.md": [
+  {
+   "path": "4.0/api-changes.md#bpy-ops-export-scene-obj",
+   "version": "4.0",
+   "symbol": "bpy.ops.export_scene.obj"
+  },
+  {
+   "path": "4.0/api-changes.md#bpy-ops-import-scene-obj",
+   "version": "4.0",
+   "symbol": "bpy.ops.import_scene.obj"
+  },
+  {
+   "path": "4.0/api-changes.md#bpy-types-bone-layers-armature-layers-posebone-bone-group",
+   "version": "4.0",
+   "symbol": "bpy.types.Bone.layers / Armature.layers / PoseBone.bone_group"
+  },
+  {
+   "path": "4.0/api-changes.md#bpy-types-nodetree-inputs-new-outputs-new",
+   "version": "4.0",
+   "symbol": "bpy.types.NodeTree.inputs.new / outputs.new"
+  },
+  {
+   "path": "4.4/api-changes.md",
+   "version": "4.4",
+   "symbol": "bpy.types.Action.fcurves / Action.groups / Action.id_root"
+  },
+  {
+   "path": "4.4/api-changes.md",
+   "version": "4.4",
+   "symbol": "bpy.types.Sequence / SequenceEditor.sequences / context.selected_sequences"
+  },
+  {
+   "path": "5.0/api-changes.md",
+   "version": "5.0",
+   "symbol": "bpy.types.Action.fcurves"
+  },
+  {
+   "path": "5.0/api-changes.md",
+   "version": "5.0",
+   "symbol": "bpy.types.Scene.node_tree"
+  }
+ ],
+ "stale/boolean-modifier-from-a-script.md": [
+  {
+   "path": "4.0/api-changes.md#bpy-ops-op-override-dict",
+   "version": "4.0",
+   "symbol": "bpy.ops.<op>(override_dict, ...)"
+  },
+  {
+   "path": "4.0/api-changes.md#bpy-types-mesh-calc-normals",
+   "version": "4.0",
+   "symbol": "bpy.types.Mesh.calc_normals"
+  },
+  {
+   "path": "4.1/api-changes.md",
+   "version": "4.1",
+   "symbol": "bpy.types.Mesh.calc_normals_split / create_normals_split / free_normals_split"
+  },
+  {
+   "path": "4.1/api-changes.md",
+   "version": "4.1",
+   "symbol": "bpy.types.Mesh.use_auto_smooth / auto_smooth_angle"
+  },
+  {
+   "path": "4.5/api-changes.md",
+   "version": "4.5",
+   "symbol": "bpy.types.BooleanModifier.solver == \"MANIFOLD\""
+  }
+ ],
+ "stale/emissive-materials-with-python.md": [
+  {
+   "path": "4.0/api-changes.md#bpy-types-nodetree-inputs-new-outputs-new",
+   "version": "4.0",
+   "symbol": "bpy.types.NodeTree.inputs.new / outputs.new"
+  },
+  {
+   "path": "4.2/api-changes.md",
+   "version": "4.2",
+   "symbol": "bpy.types.Light.cycles.cast_shadow"
+  },
+  {
+   "path": "4.2/api-changes.md",
+   "version": "4.2",
+   "symbol": "bpy.types.Material.blend_method"
+  },
+  {
+   "path": "4.2/api-changes.md",
+   "version": "4.2",
+   "symbol": "bpy.types.RenderSettings.engine == \"BLENDER_EEVEE\""
+  },
+  {
+   "path": "5.0/api-changes.md",
+   "version": "5.0",
+   "symbol": "bpy.types.Scene.node_tree"
+  }
+ ]
+}

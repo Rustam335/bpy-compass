@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { buildBaselinePrompt, buildSystemPrompt, buildUserPrompt, NOT_IN_KB_MARKER, OUTPUT_FORMAT } from "../lib/prompt";
 
 test("baseline and compass prompts differ only in the Knowledge Base rules and outline", () => {
-  const compass = buildSystemPrompt({ version: "4.5", outline: "- entry_a\n- entry_b", knowledgeBaseId: "kb1" });
+  const compass = buildSystemPrompt({ version: "4.5", outline: "- entry_a\n- entry_b" });
   const baseline = buildBaselinePrompt("4.5");
 
   for (const p of [compass, baseline]) {
@@ -11,8 +11,8 @@ test("baseline and compass prompts differ only in the Knowledge Base rules and o
     assert.ok(p.includes(OUTPUT_FORMAT), "shared output contract");
     assert.ok(p.includes("official release notes are ground truth") || p.includes("Official release notes are ground truth"));
   }
-  assert.ok(compass.includes("knowledge_base_read") && compass.includes("entry_a") && compass.includes("kb1"));
-  assert.ok(!baseline.includes("knowledge_base_read") && !baseline.includes("entry_a") && !baseline.includes("kb1"));
+  assert.ok(compass.includes("read_docs") && compass.includes("search_docs") && compass.includes("entry_a"));
+  assert.ok(!baseline.includes("read_docs") && !baseline.includes("search_docs") && !baseline.includes("entry_a"));
   assert.ok(baseline.includes("No Knowledge Base tools are available"));
 });
 

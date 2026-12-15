@@ -6,6 +6,7 @@
   "embeddingModel": "baai/bge-m3",
   "pricesUsdPerMtok": {
     "input": 0.15,
+    "cachedInput": 0.03,
     "output": 0.5,
     "embedding": 0.01
   },
@@ -33,6 +34,7 @@
       "ranAt": "2026-12-11T08:02:33.384Z",
       "metrics": {
         "tokensIn": 312,
+        "cachedTokensIn": 0,
         "tokensOut": 231,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -69,6 +71,7 @@
       "ranAt": "2026-12-11T08:02:43.229Z",
       "metrics": {
         "tokensIn": 9560,
+        "cachedTokensIn": 8576,
         "tokensOut": 313,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -81,7 +84,7 @@
         "pathsNotFound": [],
         "searchHitVersions": [],
         "latencyMs": 9262,
-        "costUsd": 0.0015905,
+        "costUsd": 0.00056138,
         "traceId": "3d2ecc6248a9444c9cf28fc3b70a6076"
       }
     },
@@ -107,6 +110,7 @@
       "ranAt": "2026-12-11T08:02:48.798Z",
       "metrics": {
         "tokensIn": 298,
+        "cachedTokensIn": 0,
         "tokensOut": 216,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -146,6 +150,7 @@
       "ranAt": "2026-12-11T08:02:56.880Z",
       "metrics": {
         "tokensIn": 9089,
+        "cachedTokensIn": 9024,
         "tokensOut": 236,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -157,7 +162,7 @@
         "pathsNotFound": [],
         "searchHitVersions": [],
         "latencyMs": 7320,
-        "costUsd": 0.00148135,
+        "costUsd": 0.00039847,
         "traceId": "b01d230dc09e42b39375bc2eb6e5f56c"
       }
     },
@@ -183,6 +188,7 @@
       "ranAt": "2026-12-11T08:03:01.890Z",
       "metrics": {
         "tokensIn": 319,
+        "cachedTokensIn": 0,
         "tokensOut": 195,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -219,6 +225,7 @@
       "ranAt": "2026-12-11T08:03:11.531Z",
       "metrics": {
         "tokensIn": 9557,
+        "cachedTokensIn": 8576,
         "tokensOut": 351,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -231,7 +238,7 @@
         "pathsNotFound": [],
         "searchHitVersions": [],
         "latencyMs": 8984,
-        "costUsd": 0.00160905,
+        "costUsd": 0.00057993,
         "traceId": "7128c67abae64affa521884b28c9b6a9"
       }
     },
@@ -260,6 +267,7 @@
       "ranAt": "2026-12-11T08:03:17.878Z",
       "metrics": {
         "tokensIn": 319,
+        "cachedTokensIn": 0,
         "tokensOut": 259,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -296,6 +304,7 @@
       "ranAt": "2026-12-11T08:03:38.825Z",
       "metrics": {
         "tokensIn": 14745,
+        "cachedTokensIn": 13376,
         "tokensOut": 738,
         "embeddingTokens": 0,
         "toolCalls": 2,
@@ -310,7 +319,7 @@
         "pathsNotFound": [],
         "searchHitVersions": [],
         "latencyMs": 20245,
-        "costUsd": 0.00258075,
+        "costUsd": 0.00097563,
         "traceId": "55d2dc3a3c304ed19d2f732aad49d5b0"
       }
     },
@@ -336,6 +345,7 @@
       "ranAt": "2026-12-11T08:03:44.706Z",
       "metrics": {
         "tokensIn": 310,
+        "cachedTokensIn": 0,
         "tokensOut": 254,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -372,6 +382,7 @@
       "ranAt": "2026-12-11T08:04:12.430Z",
       "metrics": {
         "tokensIn": 9658,
+        "cachedTokensIn": 8576,
         "tokensOut": 425,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -385,7 +396,7 @@
         "pathsNotFound": [],
         "searchHitVersions": [],
         "latencyMs": 27116,
-        "costUsd": 0.0016612,
+        "costUsd": 0.00063208,
         "traceId": "a01b5007dcea44da811e46fabe490f58"
       }
     },
@@ -413,6 +424,7 @@
       "ranAt": "2026-12-11T08:04:21.548Z",
       "metrics": {
         "tokensIn": 309,
+        "cachedTokensIn": 0,
         "tokensOut": 404,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -449,6 +461,7 @@
       "ranAt": "2026-12-11T08:04:36.311Z",
       "metrics": {
         "tokensIn": 14814,
+        "cachedTokensIn": 13120,
         "tokensOut": 530,
         "embeddingTokens": 24,
         "toolCalls": 2,
@@ -470,7 +483,7 @@
           ]
         ],
         "latencyMs": 14297,
-        "costUsd": 0.00248734,
+        "costUsd": 0.00091294,
         "traceId": "9c4de0cfe1624051b0a4d6a6ccd57854"
       }
     },
@@ -498,6 +511,7 @@
       "ranAt": "2026-12-11T08:04:43.346Z",
       "metrics": {
         "tokensIn": 319,
+        "cachedTokensIn": 0,
         "tokensOut": 237,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -536,6 +550,7 @@
       "ranAt": "2026-12-11T08:04:55.145Z",
       "metrics": {
         "tokensIn": 9105,
+        "cachedTokensIn": 9024,
         "tokensOut": 357,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -548,7 +563,7 @@
         "pathsNotFound": [],
         "searchHitVersions": [],
         "latencyMs": 11254,
-        "costUsd": 0.00154425,
+        "costUsd": 0.00046137,
         "traceId": "f8dfa0ace56646af837ab90cf8f300f8"
       }
     },
@@ -574,6 +589,7 @@
       "ranAt": "2026-12-11T08:05:03.582Z",
       "metrics": {
         "tokensIn": 309,
+        "cachedTokensIn": 256,
         "tokensOut": 364,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -583,7 +599,7 @@
         "pathsNotFound": [],
         "searchHitVersions": [],
         "latencyMs": 7785,
-        "costUsd": 0.00022835,
+        "costUsd": 0.00019763,
         "traceId": "dff7b954d1df4156a18b888e37a71d7b"
       }
     },
@@ -610,6 +626,7 @@
       "ranAt": "2026-12-11T08:05:16.147Z",
       "metrics": {
         "tokensIn": 14257,
+        "cachedTokensIn": 13120,
         "tokensOut": 384,
         "embeddingTokens": 13,
         "toolCalls": 2,
@@ -630,7 +647,7 @@
           ]
         ],
         "latencyMs": 12129,
-        "costUsd": 0.00233068,
+        "costUsd": 0.00075628,
         "traceId": "9e37eb3d44f64164aa1eb3e5332035b2"
       }
     },
@@ -656,6 +673,7 @@
       "ranAt": "2026-12-11T08:05:20.634Z",
       "metrics": {
         "tokensIn": 299,
+        "cachedTokensIn": 0,
         "tokensOut": 190,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -692,6 +710,7 @@
       "ranAt": "2026-12-11T08:05:28.420Z",
       "metrics": {
         "tokensIn": 9901,
+        "cachedTokensIn": 9856,
         "tokensOut": 242,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -704,7 +723,7 @@
         "pathsNotFound": [],
         "searchHitVersions": [],
         "latencyMs": 7080,
-        "costUsd": 0.00160615,
+        "costUsd": 0.00042343,
         "traceId": "6174a6f83aba4255ac84f96f02e9d332"
       }
     },
@@ -732,6 +751,7 @@
       "ranAt": "2026-12-11T08:05:33.673Z",
       "metrics": {
         "tokensIn": 299,
+        "cachedTokensIn": 0,
         "tokensOut": 194,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -768,6 +788,7 @@
       "ranAt": "2026-12-11T08:05:41.570Z",
       "metrics": {
         "tokensIn": 9491,
+        "cachedTokensIn": 8512,
         "tokensOut": 231,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -780,7 +801,7 @@
         "pathsNotFound": [],
         "searchHitVersions": [],
         "latencyMs": 7174,
-        "costUsd": 0.00153915,
+        "costUsd": 0.00051771,
         "traceId": "8cc85c60bbdf43468ebf1ba157b404fb"
       }
     },
@@ -806,6 +827,7 @@
       "ranAt": "2026-12-11T08:05:48.839Z",
       "metrics": {
         "tokensIn": 317,
+        "cachedTokensIn": 0,
         "tokensOut": 255,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -842,6 +864,7 @@
       "ranAt": "2026-12-11T08:06:04.872Z",
       "metrics": {
         "tokensIn": 14191,
+        "cachedTokensIn": 13120,
         "tokensOut": 427,
         "embeddingTokens": 14,
         "toolCalls": 2,
@@ -862,7 +885,7 @@
           ]
         ],
         "latencyMs": 15615,
-        "costUsd": 0.00234229,
+        "costUsd": 0.00076789,
         "traceId": "e48e83f4dabc43f790c797cc7e239cd7"
       }
     },
@@ -891,6 +914,7 @@
       "ranAt": "2026-12-11T08:06:11.569Z",
       "metrics": {
         "tokensIn": 317,
+        "cachedTokensIn": 0,
         "tokensOut": 230,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -927,6 +951,7 @@
       "ranAt": "2026-12-11T08:06:28.244Z",
       "metrics": {
         "tokensIn": 14539,
+        "cachedTokensIn": 13632,
         "tokensOut": 459,
         "embeddingTokens": 14,
         "toolCalls": 3,
@@ -947,7 +972,7 @@
           ]
         ],
         "latencyMs": 15863,
-        "costUsd": 0.00241049,
+        "costUsd": 0.00077465,
         "traceId": "8d223689de094a40942df766a47fca1f"
       }
     }

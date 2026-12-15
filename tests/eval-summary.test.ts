@@ -14,7 +14,7 @@ function file(runId: string, label: string | undefined, records: EvalRunDoc[]): 
     backend: "postgres-pgvector",
     router: "openrouter",
     embeddingModel: "e",
-    pricesUsdPerMtok: { input: 0, output: 0, embedding: 0 },
+    pricesUsdPerMtok: { input: 0, cachedInput: 0, output: 0, embedding: 0 },
     ...(label ? { label } : {}),
     records,
   };
@@ -52,7 +52,7 @@ test("passesPerRun and caseCells report each run of a set separately", () => {
 });
 
 test("summarise averages metrics only over records that have them", () => {
-  const metrics = { tokensOut: 0, embeddingTokens: 0, toolCalls: 2, toolErrors: 0, searchCalls: 1, pathsRead: ["x"], pathsNotFound: ["y"], searchHitVersions: [["4.5", "4.0"], ["2.80"]], latencyMs: 1000, costUsd: 0.002, traceId: null };
+  const metrics = { cachedTokensIn: 40, tokensOut: 0, embeddingTokens: 0, toolCalls: 2, toolErrors: 0, searchCalls: 1, pathsRead: ["x"], pathsNotFound: ["y"], searchHitVersions: [["4.5", "4.0"], ["2.80"]], latencyMs: 1000, costUsd: 0.002, traceId: null };
   const s = summarise([
     record("a", "bpy-compass", true, { watchOutPassed: true, metrics: { ...metrics, tokensIn: 100 } }),
     record("b", "bpy-compass", false, { metrics: { ...metrics, tokensIn: 300 } }),
@@ -62,6 +62,7 @@ test("summarise averages metrics only over records that have them", () => {
   assert.equal(s.records, 3);
   assert.equal(s.knows, 1);
   assert.equal(s.meanTokensIn, 200);
+  assert.equal(s.meanCachedTokensIn, 40);
   assert.equal(s.pathsNotFound, 2);
   assert.equal(s.searches, 4);
   assert.equal(s.searchesWithTargetVersion, 2);

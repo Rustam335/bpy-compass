@@ -183,6 +183,7 @@ function ComparisonTable({ columns }: { columns: SetColumn[] }) {
           <ComparisonRow label="WATCH OUT names every expected change" columns={columns} value={({ compass }) => `${compass.knows}/${compass.records}`} />
           <ComparisonRow label="Script runs in Blender" columns={columns} value={({ compass }) => `${compass.blenderPassed}/${compass.records}`} />
           <ComparisonRow label="Input tokens" columns={columns} value={({ compass }) => int.format(compass.meanTokensIn)} number={({ compass }) => compass.meanTokensIn} />
+          <ComparisonRow label="Input tokens served from the provider's cache" columns={columns} value={({ compass }) => int.format(compass.meanCachedTokensIn)} />
           <ComparisonRow label="Output tokens" columns={columns} value={({ compass }) => int.format(compass.meanTokensOut)} />
           <ComparisonRow
             label="Tool calls (of which search)"
@@ -297,7 +298,9 @@ export default async function EvalPage() {
             </dl>
             <p className="max-w-3xl text-xs text-ink-faint">
               Percentages compare with the first set. Latency is measured on a laptop far from the database
-              region, without the Blender run; cost is tokens times the price table stored in each run file.
+              region, without the Blender run; cost is tokens times the price table stored in each run file,
+              with cached input at the cached rate. Until 15 Dec 2026 this row priced all input at the full
+              rate and showed a saving; the baseline prompt was almost fully cached, the trimmed one is not.
               The plain model was not changed between sets, so the spread of its pass count is the noise
               to read the agent&apos;s numbers against.
             </p>

@@ -108,7 +108,8 @@ Looked for and not found: paths that do not exist (0 of 79 reads), reading too m
 | **Pass** | 29/36 | 27/36 | 34/36 | **34/36** |
 | Input tokens / answer | 11,878 | 5,693 | 6,649 | 6,741 |
 | Latency / answer | 13.6 s | 11.1 s | 10.0 s | 10.0 s |
-| Cost / answer | $0.00198 | $0.00105 | $0.00119 | $0.00120 |
+| Input tokens from the provider's cache | 10,754 | 133 | 69 | 0 |
+| Cost / answer | $0.00069 | $0.00103 | $0.00118 | $0.00120 |
 | Answers citing a path never read | 4 | 3 | 0 | 0 |
 | Plain LLM pass, same runs | 25/36 | 22/36 | 26/36 | 24/36 |
 
@@ -116,6 +117,7 @@ Looked for and not found: paths that do not exist (0 of 79 reads), reading too m
 - `after3` links each old tutorial to the release notes that replaced its calls. It did not move the total; the evidence for it is two traces of case 4 in which the agent follows the link and uses `temp_override` instead of copying the removed override dictionary.
 - The plain model was never changed, and its pass count moved between 22 and 26. That is the noise band to read the agent's numbers against.
 - Latency was measured on a laptop far from the database region.
+- The outline fix cut tokens but raised the cost per answer. The provider caches prompt prefixes on its own and bills them at a fifth of the input price: 88 of 89 baseline calls hit that cache, 0 of 86 in `after3`, whose prompts are shorter. Until 15 Dec 2026 this table priced all input at the full rate and showed a saving.
 
 ## 📊 Eval
 

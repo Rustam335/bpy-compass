@@ -16,6 +16,8 @@ export interface TestCaseDoc {
 /** What one answer cost and did. Absent on runs recorded before the Postgres Knowledge Base. */
 export interface EvalMetrics {
   tokensIn: number;
+  /** Part of `tokensIn` the provider served from its prompt cache, billed at the cached rate. */
+  cachedTokensIn: number;
   tokensOut: number;
   embeddingTokens: number;
   toolCalls: number;
@@ -73,7 +75,7 @@ export interface EvalRunFile {
   router: Router;
   embeddingModel: string;
   /** Price table the per-record `costUsd` was derived from. */
-  pricesUsdPerMtok: { input: number; output: number; embedding: number };
+  pricesUsdPerMtok: { input: number; cachedInput: number; output: number; embedding: number };
   /** Free-form label, e.g. "baseline-1" or "after-fixes-2". */
   label?: string;
   records: EvalRunDoc[];

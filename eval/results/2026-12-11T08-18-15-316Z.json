@@ -6,6 +6,7 @@
   "embeddingModel": "baai/bge-m3",
   "pricesUsdPerMtok": {
     "input": 0.15,
+    "cachedInput": 0.03,
     "output": 0.5,
     "embedding": 0.01
   },
@@ -33,6 +34,7 @@
       "ranAt": "2026-12-11T08:18:21.523Z",
       "metrics": {
         "tokensIn": 312,
+        "cachedTokensIn": 0,
         "tokensOut": 266,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -71,6 +73,7 @@
       "ranAt": "2026-12-11T08:18:36.669Z",
       "metrics": {
         "tokensIn": 7524,
+        "cachedTokensIn": 0,
         "tokensOut": 648,
         "embeddingTokens": 0,
         "toolCalls": 2,
@@ -111,6 +114,7 @@
       "ranAt": "2026-12-11T08:18:42.527Z",
       "metrics": {
         "tokensIn": 298,
+        "cachedTokensIn": 256,
         "tokensOut": 232,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -120,7 +124,7 @@
         "pathsNotFound": [],
         "searchHitVersions": [],
         "latencyMs": 5378,
-        "costUsd": 0.0001607,
+        "costUsd": 0.00012998,
         "traceId": "cbb3c23853ad410597591f0b85f0ff04"
       }
     },
@@ -150,6 +154,7 @@
       "ranAt": "2026-12-11T08:18:49.208Z",
       "metrics": {
         "tokensIn": 3448,
+        "cachedTokensIn": 0,
         "tokensOut": 222,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -188,6 +193,7 @@
       "ranAt": "2026-12-11T08:18:55.052Z",
       "metrics": {
         "tokensIn": 319,
+        "cachedTokensIn": 0,
         "tokensOut": 219,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -229,6 +235,7 @@
       "ranAt": "2026-12-11T08:19:01.750Z",
       "metrics": {
         "tokensIn": 3439,
+        "cachedTokensIn": 0,
         "tokensOut": 182,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -268,6 +275,7 @@
       "ranAt": "2026-12-11T08:19:10.299Z",
       "metrics": {
         "tokensIn": 319,
+        "cachedTokensIn": 0,
         "tokensOut": 359,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -304,6 +312,7 @@
       "ranAt": "2026-12-11T08:19:24.796Z",
       "metrics": {
         "tokensIn": 7232,
+        "cachedTokensIn": 0,
         "tokensOut": 661,
         "embeddingTokens": 0,
         "toolCalls": 2,
@@ -344,6 +353,7 @@
       "ranAt": "2026-12-11T08:19:29.850Z",
       "metrics": {
         "tokensIn": 310,
+        "cachedTokensIn": 0,
         "tokensOut": 246,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -380,6 +390,7 @@
       "ranAt": "2026-12-11T08:19:41.435Z",
       "metrics": {
         "tokensIn": 6515,
+        "cachedTokensIn": 1536,
         "tokensOut": 353,
         "embeddingTokens": 14,
         "toolCalls": 2,
@@ -400,7 +411,7 @@
           ]
         ],
         "latencyMs": 10885,
-        "costUsd": 0.00115389,
+        "costUsd": 0.00096957,
         "traceId": "10734edb3149464084d0230d51b5b605"
       }
     },
@@ -428,6 +439,7 @@
       "ranAt": "2026-12-11T08:19:52.497Z",
       "metrics": {
         "tokensIn": 309,
+        "cachedTokensIn": 0,
         "tokensOut": 390,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -464,6 +476,7 @@
       "ranAt": "2026-12-11T08:20:05.659Z",
       "metrics": {
         "tokensIn": 7549,
+        "cachedTokensIn": 0,
         "tokensOut": 535,
         "embeddingTokens": 20,
         "toolCalls": 3,
@@ -511,6 +524,7 @@
       "ranAt": "2026-12-11T08:20:12.621Z",
       "metrics": {
         "tokensIn": 319,
+        "cachedTokensIn": 0,
         "tokensOut": 282,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -547,6 +561,7 @@
       "ranAt": "2026-12-11T08:20:20.349Z",
       "metrics": {
         "tokensIn": 3684,
+        "cachedTokensIn": 0,
         "tokensOut": 299,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -585,6 +600,7 @@
       "ranAt": "2026-12-11T08:20:27.914Z",
       "metrics": {
         "tokensIn": 309,
+        "cachedTokensIn": 256,
         "tokensOut": 336,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -594,7 +610,7 @@
         "pathsNotFound": [],
         "searchHitVersions": [],
         "latencyMs": 7047,
-        "costUsd": 0.00021435,
+        "costUsd": 0.00018363,
         "traceId": "184d3bd23df648e58950ff2ebf95c759"
       }
     },
@@ -621,6 +637,7 @@
       "ranAt": "2026-12-11T08:20:40.589Z",
       "metrics": {
         "tokensIn": 6023,
+        "cachedTokensIn": 1536,
         "tokensOut": 393,
         "embeddingTokens": 14,
         "toolCalls": 2,
@@ -641,7 +658,7 @@
           ]
         ],
         "latencyMs": 12169,
-        "costUsd": 0.00110009,
+        "costUsd": 0.00091577,
         "traceId": "c5c07e5d4a1b45f48f391be6e6adb34e"
       }
     },
@@ -667,6 +684,7 @@
       "ranAt": "2026-12-11T08:20:46.061Z",
       "metrics": {
         "tokensIn": 299,
+        "cachedTokensIn": 0,
         "tokensOut": 236,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -703,6 +721,7 @@
       "ranAt": "2026-12-11T08:20:53.263Z",
       "metrics": {
         "tokensIn": 3672,
+        "cachedTokensIn": 0,
         "tokensOut": 259,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -742,6 +761,7 @@
       "ranAt": "2026-12-11T08:20:59.549Z",
       "metrics": {
         "tokensIn": 299,
+        "cachedTokensIn": 0,
         "tokensOut": 267,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -778,6 +798,7 @@
       "ranAt": "2026-12-11T08:21:08.992Z",
       "metrics": {
         "tokensIn": 6925,
+        "cachedTokensIn": 0,
         "tokensOut": 259,
         "embeddingTokens": 20,
         "toolCalls": 2,
@@ -824,6 +845,7 @@
       "ranAt": "2026-12-11T08:21:16.393Z",
       "metrics": {
         "tokensIn": 317,
+        "cachedTokensIn": 0,
         "tokensOut": 278,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -860,6 +882,7 @@
       "ranAt": "2026-12-11T08:21:29.922Z",
       "metrics": {
         "tokensIn": 3974,
+        "cachedTokensIn": 0,
         "tokensOut": 414,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -902,6 +925,7 @@
       "ranAt": "2026-12-11T08:21:37.533Z",
       "metrics": {
         "tokensIn": 317,
+        "cachedTokensIn": 0,
         "tokensOut": 267,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -938,6 +962,7 @@
       "ranAt": "2026-12-11T08:21:52.278Z",
       "metrics": {
         "tokensIn": 7891,
+        "cachedTokensIn": 1728,
         "tokensOut": 527,
         "embeddingTokens": 16,
         "toolCalls": 3,
@@ -959,7 +984,7 @@
           ]
         ],
         "latencyMs": 14107,
-        "costUsd": 0.00144731,
+        "costUsd": 0.00123995,
         "traceId": "e4c20ebb93694fb898abd32766b8c8ba"
       }
     }

@@ -26,6 +26,7 @@ export interface ContenderSummary {
   knows: number;
   blenderPassed: number;
   meanTokensIn: number;
+  meanCachedTokensIn: number;
   meanTokensOut: number;
   meanEmbeddingTokens: number;
   meanToolCalls: number;
@@ -51,6 +52,7 @@ export function summarise(records: EvalRunDoc[]): ContenderSummary {
     knows: records.filter((r) => r.watchOutPassed).length,
     blenderPassed: records.filter((r) => r.blenderPassed).length,
     meanTokensIn: mean(metric((m) => m.tokensIn)),
+    meanCachedTokensIn: mean(metric((m) => m.cachedTokensIn)),
     meanTokensOut: mean(metric((m) => m.tokensOut)),
     meanEmbeddingTokens: mean(metric((m) => m.embeddingTokens)),
     meanToolCalls: mean(metric((m) => m.toolCalls)),

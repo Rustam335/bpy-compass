@@ -51,13 +51,19 @@ export const ROUTER: Router = process.env.OPENROUTER_BASE_URL ? "9router" : "ope
  * USD per million tokens, used to derive cost from token counts. Source: OpenRouter's public
  * endpoint list (GET /api/v1/models/z-ai/glm-5.3-flash/endpoints and /api/v1/embeddings/models),
  * read 2026-12-11: the list price most providers of this model share, Z.AI included.
+ * `cachedInput` is Z.AI's `input_cache_read` price: the provider caches prompt prefixes on its own,
+ * so input tokens it served from cache are billed at that rate.
  * Update together with OPENROUTER_PROVIDER.
  */
-export const PRICE_USD_PER_MTOK = { input: 0.15, output: 0.5, embedding: 0.01 } as const;
+export const PRICE_USD_PER_MTOK = { input: 0.15, cachedInput: 0.03, output: 0.5, embedding: 0.01 } as const;
 
-export function costUsd(tokens: { input: number; output: number; embedding: number }): number {
+/** `input` is the whole prompt; `cachedInput` is the part of it the provider read from its cache. */
+export function costUsd(tokens: { input: number; cachedInput: number; output: number; embedding: number }): number {
   const usd =
-    (tokens.input * PRICE_USD_PER_MTOK.input + tokens.output * PRICE_USD_PER_MTOK.output + tokens.embedding * PRICE_USD_PER_MTOK.embedding) /
+    ((tokens.input - tokens.cachedInput) * PRICE_USD_PER_MTOK.input +
+      tokens.cachedInput * PRICE_USD_PER_MTOK.cachedInput +
+      tokens.output * PRICE_USD_PER_MTOK.output +
+      tokens.embedding * PRICE_USD_PER_MTOK.embedding) /
     1_000_000;
   return Math.round(usd * 1e8) / 1e8;
 }

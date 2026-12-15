@@ -6,6 +6,7 @@
   "embeddingModel": "baai/bge-m3",
   "pricesUsdPerMtok": {
     "input": 0.15,
+    "cachedInput": 0.03,
     "output": 0.5,
     "embedding": 0.01
   },
@@ -33,6 +34,7 @@
       "ranAt": "2026-12-11T08:51:23.398Z",
       "metrics": {
         "tokensIn": 312,
+        "cachedTokensIn": 0,
         "tokensOut": 274,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -71,6 +73,7 @@
       "ranAt": "2026-12-11T08:51:34.010Z",
       "metrics": {
         "tokensIn": 5623,
+        "cachedTokensIn": 0,
         "tokensOut": 422,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -109,6 +112,7 @@
       "ranAt": "2026-12-11T08:51:38.439Z",
       "metrics": {
         "tokensIn": 298,
+        "cachedTokensIn": 0,
         "tokensOut": 164,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -145,6 +149,7 @@
       "ranAt": "2026-12-11T08:51:47.131Z",
       "metrics": {
         "tokensIn": 5134,
+        "cachedTokensIn": 0,
         "tokensOut": 333,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -183,6 +188,7 @@
       "ranAt": "2026-12-11T08:51:52.180Z",
       "metrics": {
         "tokensIn": 319,
+        "cachedTokensIn": 0,
         "tokensOut": 199,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -219,6 +225,7 @@
       "ranAt": "2026-12-11T08:52:05.922Z",
       "metrics": {
         "tokensIn": 9532,
+        "cachedTokensIn": 0,
         "tokensOut": 402,
         "embeddingTokens": 20,
         "toolCalls": 2,
@@ -268,6 +275,7 @@
       "ranAt": "2026-12-11T08:52:13.966Z",
       "metrics": {
         "tokensIn": 319,
+        "cachedTokensIn": 0,
         "tokensOut": 324,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -304,6 +312,7 @@
       "ranAt": "2026-12-11T08:52:34.593Z",
       "metrics": {
         "tokensIn": 12518,
+        "cachedTokensIn": 0,
         "tokensOut": 749,
         "embeddingTokens": 17,
         "toolCalls": 3,
@@ -352,6 +361,7 @@
       "ranAt": "2026-12-11T08:52:42.162Z",
       "metrics": {
         "tokensIn": 310,
+        "cachedTokensIn": 0,
         "tokensOut": 262,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -388,6 +398,7 @@
       "ranAt": "2026-12-11T08:52:51.151Z",
       "metrics": {
         "tokensIn": 5358,
+        "cachedTokensIn": 0,
         "tokensOut": 326,
         "embeddingTokens": 15,
         "toolCalls": 2,
@@ -434,6 +445,7 @@
       "ranAt": "2026-12-11T08:53:01.808Z",
       "metrics": {
         "tokensIn": 309,
+        "cachedTokensIn": 0,
         "tokensOut": 408,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -470,6 +482,7 @@
       "ranAt": "2026-12-11T08:53:12.738Z",
       "metrics": {
         "tokensIn": 8431,
+        "cachedTokensIn": 0,
         "tokensOut": 370,
         "embeddingTokens": 22,
         "toolCalls": 2,
@@ -516,6 +529,7 @@
       "ranAt": "2026-12-11T08:53:18.496Z",
       "metrics": {
         "tokensIn": 319,
+        "cachedTokensIn": 0,
         "tokensOut": 240,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -552,6 +566,7 @@
       "ranAt": "2026-12-11T08:53:30.208Z",
       "metrics": {
         "tokensIn": 7747,
+        "cachedTokensIn": 0,
         "tokensOut": 326,
         "embeddingTokens": 15,
         "toolCalls": 2,
@@ -598,6 +613,7 @@
       "ranAt": "2026-12-11T08:53:40.049Z",
       "metrics": {
         "tokensIn": 309,
+        "cachedTokensIn": 0,
         "tokensOut": 426,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -634,6 +650,7 @@
       "ranAt": "2026-12-11T08:53:51.420Z",
       "metrics": {
         "tokensIn": 8131,
+        "cachedTokensIn": 0,
         "tokensOut": 352,
         "embeddingTokens": 18,
         "toolCalls": 2,
@@ -680,6 +697,7 @@
       "ranAt": "2026-12-11T08:53:56.349Z",
       "metrics": {
         "tokensIn": 299,
+        "cachedTokensIn": 0,
         "tokensOut": 198,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -716,6 +734,7 @@
       "ranAt": "2026-12-11T08:54:02.882Z",
       "metrics": {
         "tokensIn": 5326,
+        "cachedTokensIn": 0,
         "tokensOut": 230,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -756,6 +775,7 @@
       "ranAt": "2026-12-11T08:54:08.865Z",
       "metrics": {
         "tokensIn": 299,
+        "cachedTokensIn": 0,
         "tokensOut": 254,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -792,6 +812,7 @@
       "ranAt": "2026-12-11T08:54:16.094Z",
       "metrics": {
         "tokensIn": 6520,
+        "cachedTokensIn": 0,
         "tokensOut": 252,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -830,6 +851,7 @@
       "ranAt": "2026-12-11T08:54:23.285Z",
       "metrics": {
         "tokensIn": 317,
+        "cachedTokensIn": 0,
         "tokensOut": 282,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -866,6 +888,7 @@
       "ranAt": "2026-12-11T08:54:33.296Z",
       "metrics": {
         "tokensIn": 5455,
+        "cachedTokensIn": 0,
         "tokensOut": 415,
         "embeddingTokens": 0,
         "toolCalls": 1,
@@ -907,6 +930,7 @@
       "ranAt": "2026-12-11T08:54:39.561Z",
       "metrics": {
         "tokensIn": 317,
+        "cachedTokensIn": 0,
         "tokensOut": 235,
         "embeddingTokens": 0,
         "toolCalls": 0,
@@ -943,6 +967,7 @@
       "ranAt": "2026-12-11T08:54:47.476Z",
       "metrics": {
         "tokensIn": 5961,
+        "cachedTokensIn": 0,
         "tokensOut": 313,
         "embeddingTokens": 0,
         "toolCalls": 1,

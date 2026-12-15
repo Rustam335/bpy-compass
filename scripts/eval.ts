@@ -86,18 +86,20 @@ function model() {
   return createChatModel({ reasoningMaxTokens: REASONING_MAX_TOKENS });
 }
 
-type Usage = { inputTokens?: number; outputTokens?: number };
+type Usage = { inputTokens?: number; inputTokenDetails?: { cacheReadTokens?: number }; outputTokens?: number };
 
 function metricsOf(opts: { usage: Usage; startedAt: number; embeddingTokens: number; tools: ReturnType<typeof toolUsageOf> }): EvalMetrics {
   const tokensIn = opts.usage.inputTokens ?? 0;
+  const cachedTokensIn = opts.usage.inputTokenDetails?.cacheReadTokens ?? 0;
   const tokensOut = opts.usage.outputTokens ?? 0;
   return {
     tokensIn,
+    cachedTokensIn,
     tokensOut,
     embeddingTokens: opts.embeddingTokens,
     ...opts.tools,
     latencyMs: Date.now() - opts.startedAt,
-    costUsd: costUsd({ input: tokensIn, output: tokensOut, embedding: opts.embeddingTokens }),
+    costUsd: costUsd({ input: tokensIn, cachedInput: cachedTokensIn, output: tokensOut, embedding: opts.embeddingTokens }),
     traceId: null,
   };
 }
@@ -297,7 +299,7 @@ function evalRunDoc(tc: TestCaseDoc, contender: Contender, r: RunResult, runId: 
 
 function metricsLine(m: EvalMetrics): string {
   const notFound = (m.pathsNotFound.length ? ` notFound=${m.pathsNotFound.length}` : "") + (m.toolErrors ? ` toolErrors=${m.toolErrors}` : "");
-  return `in=${m.tokensIn} out=${m.tokensOut} emb=${m.embeddingTokens} tools=${m.toolCalls} search=${m.searchCalls} read=${m.pathsRead.length}${notFound} ${m.latencyMs}ms $${m.costUsd.toFixed(5)}`;
+  return `in=${m.tokensIn} cached=${m.cachedTokensIn} out=${m.tokensOut} emb=${m.embeddingTokens} tools=${m.toolCalls} search=${m.searchCalls} read=${m.pathsRead.length}${notFound} ${m.latencyMs}ms $${m.costUsd.toFixed(5)}`;
 }
 
 async function main() {

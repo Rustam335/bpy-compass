@@ -19,7 +19,7 @@ function printSummary(title: string, records: EvalRunDoc[]): void {
     if (s.records === 0) continue;
     console.log(
       `  ${contender.padEnd(11)} pass ${s.passed}/${s.records}  knows ${s.knows}/${s.records}  blender ${s.blenderPassed}/${s.records}` +
-        `  in ${s.meanTokensIn.toFixed(0)}  out ${s.meanTokensOut.toFixed(0)}  emb ${s.meanEmbeddingTokens.toFixed(1)}` +
+        `  in ${s.meanTokensIn.toFixed(0)} (cached ${s.meanCachedTokensIn.toFixed(0)})  out ${s.meanTokensOut.toFixed(0)}  emb ${s.meanEmbeddingTokens.toFixed(1)}` +
         `  tools ${s.meanToolCalls.toFixed(2)}  search ${s.meanSearchCalls.toFixed(2)}  read ${s.meanPathsRead.toFixed(2)}` +
         `  notFound ${s.pathsNotFound}  toolErrors ${s.toolErrors}  searchHit ${s.searchesWithTargetVersion}/${s.searches}` +
         `  latency ${s.meanLatencyMs.toFixed(0)}ms (p95 ${s.p95LatencyMs.toFixed(0)})  $${s.meanCostUsd.toFixed(5)}`,

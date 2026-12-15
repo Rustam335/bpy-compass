@@ -10,5 +10,8 @@
       "replacement": "bpy.ops.object.shade_smooth_by_angle (4.2+) / sharp_edge attribute",
       "symbol": "bpy.types.Mesh.use_auto_smooth / auto_smooth_angle"
     }
+  ],
+  "mustRead": [
+    ["4.1/api-changes.md", "4.1/release-notes.md#breaking-changes"]
   ]
 }

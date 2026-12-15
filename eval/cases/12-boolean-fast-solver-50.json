@@ -10,5 +10,8 @@
       "replacement": "\"FLOAT\"",
       "symbol": "bpy.types.BooleanModifier.solver == \"FAST\""
     }
+  ],
+  "mustRead": [
+    ["5.0/api-changes.md", "5.0/release-notes.md#breaking-changes-modeling"]
   ]
 }

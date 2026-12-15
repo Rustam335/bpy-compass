@@ -10,5 +10,8 @@
       "replacement": "bpy.types.NodeTree.interface.new_socket",
       "symbol": "bpy.types.NodeTree.inputs.new / outputs.new"
     }
+  ],
+  "mustRead": [
+    ["4.0/api-changes.md#bpy-types-nodetree-inputs-new-outputs-new", "4.0/release-notes.md#breaking-changes-node-groups"]
   ]
 }

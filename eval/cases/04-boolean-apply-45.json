@@ -15,5 +15,8 @@
       "replacement": "",
       "symbol": "bpy.types.BooleanModifier.solver == \"MANIFOLD\""
     }
+  ],
+  "mustRead": [
+    ["4.0/api-changes.md#bpy-ops-op-override-dict", "4.0/release-notes.md#breaking-changes-blender-operators-bpy-ops"]
   ]
 }

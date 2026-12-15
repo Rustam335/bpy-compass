@@ -10,5 +10,8 @@
       "replacement": "bpy.ops.wm.obj_export",
       "symbol": "bpy.ops.export_scene.obj"
     }
+  ],
+  "mustRead": [
+    ["4.0/api-changes.md#bpy-ops-export-scene-obj", "4.0/release-notes.md#breaking-changes-import-export"]
   ]
 }

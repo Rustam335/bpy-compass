@@ -10,5 +10,8 @@
       "replacement": "bpy.types.Collection.objects.link",
       "symbol": "bpy.types.Scene.objects.link"
     }
+  ],
+  "mustRead": [
+    ["2.80/api-changes.md", "2.80/release-notes-scene-and-object-api.md#adding-objects"]
   ]
 }

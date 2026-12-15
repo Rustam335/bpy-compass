@@ -15,5 +15,9 @@
       "replacement": "bpy.types.ViewLayer.objects.active",
       "symbol": "bpy.types.Scene.objects.active"
     }
+  ],
+  "mustRead": [
+    ["2.80/api-changes.md", "2.80/release-notes-scene-and-object-api.md#object-selection-and-hiding"],
+    ["2.80/api-changes.md"]
   ]
 }

@@ -10,5 +10,8 @@
       "replacement": "",
       "symbol": "bpy.types.BooleanModifier.solver == \"MANIFOLD\""
     }
+  ],
+  "mustRead": [
+    ["4.5/api-changes.md"]
   ]
 }

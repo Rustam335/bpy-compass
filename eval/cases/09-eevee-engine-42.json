@@ -10,5 +10,8 @@
       "replacement": "\"BLENDER_EEVEE_NEXT\"",
       "symbol": "bpy.types.RenderSettings.engine == \"BLENDER_EEVEE\""
     }
+  ],
+  "mustRead": [
+    ["4.2/api-changes.md", "4.2/release-notes.md#breaking-changes-render-settings"]
   ]
 }

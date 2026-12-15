@@ -23,6 +23,7 @@ const CaseFileSchema = z.object({
   expectApiChanges: z
     .array(z.object({ symbol: z.string(), replacement: z.string().optional(), kind: z.enum(["removed", "renamed", "behavior", "added"]).optional() }))
     .default([]),
+  mustRead: z.array(z.array(z.string().min(1)).min(1)).default([]),
 });
 
 async function jsonFilesIn(dir: string): Promise<string[]> {

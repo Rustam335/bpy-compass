@@ -1,3 +1,4 @@
+import { missingReads, summariseReading, type ReadingSummary } from "@/lib/eval-reading";
 import { failureReason, provenanceOf } from "@/lib/eval-runs";
 import { loadRunFiles, loadTestCases } from "@/lib/eval-store";
 import {
@@ -80,6 +81,24 @@ function Marks({ cells }: { cells: CaseRunCell[] }) {
   );
 }
 
+/** "2/3" plus, on hover, the documents each run missed. */
+function RightDocs({ records, testCase }: { records: EvalRunDoc[]; testCase: TestCaseDoc }) {
+  const verdicts = records.flatMap((record) => {
+    const missing = missingReads(record, testCase);
+    return missing ? [missing] : [];
+  });
+  if (verdicts.length === 0) return <td className="px-3 py-2 text-right align-top font-mono text-xs text-ink-faint">–</td>;
+  const complete = verdicts.filter((missing) => missing.length === 0).length;
+  const title = verdicts
+    .map((missing, i) => `run ${i + 1}: ${missing.length ? `did not read ${missing.map((group) => group.join(" or ")).join("; ")}` : "read"}`)
+    .join("\n");
+  return (
+    <td title={title} className={`px-3 py-2 text-right align-top font-mono text-xs ${complete < verdicts.length ? "text-warn" : ""}`}>
+      {complete}/{verdicts.length}
+    </td>
+  );
+}
+
 function metricMean(records: EvalRunDoc[], pick: (m: NonNullable<EvalRunDoc["metrics"]>) => number): number {
   return mean(records.flatMap((r) => (r.metrics ? [pick(r.metrics)] : [])));
 }
@@ -95,6 +114,7 @@ function CaseTable({ set, testCases }: { set: RunSet; testCases: TestCaseDoc[] }
             <th className="px-3 py-2">Target</th>
             <th className="px-3 py-2">Plain LLM</th>
             <th className="px-3 py-2">bpy-compass</th>
+            <th className="px-3 py-2 text-right">Right docs</th>
             <th className="px-3 py-2 text-right">Tokens in</th>
             <th className="px-3 py-2 text-right">Tool calls</th>
             <th className="px-3 py-2 text-right">Paths read</th>
@@ -112,6 +132,7 @@ function CaseTable({ set, testCases }: { set: RunSet; testCases: TestCaseDoc[] }
                 <td className="px-3 py-2 align-top font-mono text-accent">{tc.targetVersion}</td>
                 <Marks cells={caseCells(set, tc._id, "baseline")} />
                 <Marks cells={compass} />
+                <RightDocs records={records} testCase={tc} />
                 <td className="px-3 py-2 text-right align-top font-mono text-xs">{int.format(metricMean(records, (m) => m.tokensIn))}</td>
                 <td className="px-3 py-2 text-right align-top font-mono text-xs">{metricMean(records, (m) => m.toolCalls).toFixed(1)}</td>
                 <td className="px-3 py-2 text-right align-top font-mono text-xs">{metricMean(records, (m) => m.pathsRead.length).toFixed(1)}</td>
@@ -129,6 +150,7 @@ interface SetColumn {
   set: RunSet;
   compass: ContenderSummary;
   plain: ContenderSummary;
+  reading: ReadingSummary;
 }
 
 function ComparisonRow({
@@ -182,6 +204,11 @@ function ComparisonTable({ columns }: { columns: SetColumn[] }) {
           />
           <ComparisonRow label="WATCH OUT names every expected change" columns={columns} value={({ compass }) => `${compass.knows}/${compass.records}`} />
           <ComparisonRow label="Script runs in Blender" columns={columns} value={({ compass }) => `${compass.blenderPassed}/${compass.records}`} />
+          <ComparisonRow
+            label="Read the right documents (passed without them)"
+            columns={columns}
+            value={({ reading }) => `${reading.complete}/${reading.judged} (${reading.passedWithout})`}
+          />
           <ComparisonRow label="Input tokens" columns={columns} value={({ compass }) => int.format(compass.meanTokensIn)} number={({ compass }) => compass.meanTokensIn} />
           <ComparisonRow label="Input tokens served from the provider's cache" columns={columns} value={({ compass }) => int.format(compass.meanCachedTokensIn)} />
           <ComparisonRow label="Output tokens" columns={columns} value={({ compass }) => int.format(compass.meanTokensOut)} />
@@ -244,6 +271,7 @@ export default async function EvalPage() {
     set,
     compass: summarise(recordsOf(set, "bpy-compass")),
     plain: summarise(recordsOf(set, "baseline")),
+    reading: summariseReading(recordsOf(set, "bpy-compass"), testCases),
   }));
   const files = sets.flatMap((set) => set.files);
   const meta = provenanceOf(files.flatMap((file) => file.records));
@@ -303,6 +331,13 @@ export default async function EvalPage() {
               rate and showed a saving; the baseline prompt was almost fully cached, the trimmed one is not.
               The plain model was not changed between sets, so the spread of its pass count is the noise
               to read the agent&apos;s numbers against.
+            </p>
+            <p className="max-w-3xl text-xs text-ink-faint">
+              &ldquo;Right documents&rdquo; was added on 15 Dec 2026, after these runs, and is not part of the pass
+              rule. Each case lists by hand the documents that state the API facts it depends on
+              (<code>mustRead</code> in <code>eval/cases</code>), and the recorded reads are checked against that
+              list. The number in brackets is answers that passed without reading all of them: the model may
+              have known the fact already, or picked it up from the outline or another document. Reading extra documents is not counted against an answer.
             </p>
           </section>
 

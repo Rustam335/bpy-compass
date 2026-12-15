@@ -10,5 +10,8 @@
       "replacement": "inputs[\"Emission Color\"] and inputs[\"Emission Strength\"]",
       "symbol": "ShaderNodeBsdfPrincipled.inputs[\"Emission\"]"
     }
+  ],
+  "mustRead": [
+    ["4.0/api-changes.md#shadernodebsdfprincipled-inputs-emission", "4.0/release-notes.md#breaking-changes-shader-nodes"]
   ]
 }

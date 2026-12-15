@@ -11,6 +11,11 @@ export interface TestCaseDoc {
   targetVersion: string;
   assertScript?: string;
   expectApiChanges?: { symbol: string; replacement?: string; kind?: ApiChangeKind }[];
+  /**
+   * Documents the answer should rest on, written by hand: one group per fact, any path of a group
+   * is enough. Reported next to the score, never part of `passed`.
+   */
+  mustRead?: string[][];
 }
 
 /** What one answer cost and did. Absent on runs recorded before the Postgres Knowledge Base. */

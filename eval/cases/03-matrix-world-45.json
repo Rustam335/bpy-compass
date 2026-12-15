@@ -15,5 +15,9 @@
       "replacement": "bpy.types.ViewLayer.update",
       "symbol": "bpy.types.Scene.update"
     }
+  ],
+  "mustRead": [
+    ["2.80/api-changes.md", "2.80/release-notes.md"],
+    ["2.80/api-changes.md", "2.80/release-notes-scene-and-object-api.md#scene-update"]
   ]
 }

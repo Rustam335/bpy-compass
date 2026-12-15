@@ -107,7 +107,7 @@ Looked for and not found: paths that do not exist (0 of 79 reads), reading too m
 |---|---|---|---|---|
 | **Pass** | 29/36 | 27/36 | 34/36 | **34/36** |
 | Input tokens / answer | 11,878 | 5,693 | 6,649 | 6,741 |
-| Latency / answer | 13.6 s | 11.1 s | 10.0 s | 10.0 s |
+| Latency / answer | 13.6 s | 11.1 s | 9.9 s | 10.0 s |
 | Input tokens from the provider's cache | 10,754 | 133 | 69 | 0 |
 | Cost / answer | $0.00069 | $0.00103 | $0.00118 | $0.00120 |
 | Answers citing a path never read | 4 | 3 | 0 | 0 |
